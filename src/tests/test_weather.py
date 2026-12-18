@@ -214,6 +214,29 @@ def test_stock_weather_is_resolved_and_saved(tmp_path):
                                                                      "weather_file": None})
 
 
+def test_rerun_downloads_missing_weather_again_and_checks_its_hash(tmp_path):
+    import shutil
+
+    sm = _stock_manager(tmp_path)
+    info = sm.resolve_weather("uofa")
+    rec_path = sm.project_record("uofa")["record_path"]
+    rec = json.loads(Path(rec_path).read_text())
+    assert rec["steps"][0]["weather"]["station"] == "USA_AZ_Tucson.722740"
+
+    # Same file served again: no warning.
+    shutil.rmtree(Path(info["epw"]).parent)
+    out = sm.rerun_record(rec_path, id_suffix="_a")
+    assert out["warnings"] == [] and Path(info["epw"]).exists()
+
+    # A record from an earlier release (no station) whose file the provider has since replaced.
+    del rec["steps"][0]["weather"]["station"]
+    rec["steps"][0]["weather"]["epw_sha256"] = "0" * 64
+    Path(rec_path).write_text(json.dumps(rec))
+    shutil.rmtree(Path(info["epw"]).parent)
+    out = sm.rerun_record(rec_path, id_suffix="_b")
+    assert any("is not the one that was recorded" in w for w in out["warnings"]) and out["reproduced"] is False
+
+
 def test_local_weather_file_far_from_site_warns(tmp_path):
     sm = _stock_manager(tmp_path)
     info = sm.resolve_weather("uofa", weather_file=str(SF_EPW))

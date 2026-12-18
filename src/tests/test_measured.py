@@ -138,6 +138,17 @@ def test_compare_reports_district_spread_archetypes_and_caveats():
     assert s["largest_differences"][0]["group_id"] == "g2"
     assert any("weather" in c for c in s["caveats"]) and any("floor area" in c for c in s["caveats"])
     assert any("not compared" in c for c in s["caveats"])
+    assert "by_archetype_and_vintage" not in s and row_a["vintages"] == ["unknown"]
+
+    # With vintages, errors are also grouped by archetype and vintage, in energy and in EUI.
+    out = measured.compare(data, modeled, {"a": "small_office", "b": "single_family", "c": "single_family"},
+                           vintages={"a": "pre1980", "b": "post2004", "c": "post2004"})
+    groups = out["summary"]["by_archetype_and_vintage"]
+    assert set(groups) == {"small_office / pre1980", "single_family / post2004"}
+    assert groups["single_family / post2004"] == {
+        "meters": 1, "median_percent_error": -10.0, "median_measured_eui_kwh_m2": 20.0,
+        "median_modeled_eui_kwh_m2": 11.2, "median_eui_percent_error": -44.0}
+    assert groups["small_office / pre1980"]["median_eui_percent_error"] == 0.0
 
 
 def test_compare_monthly_guideline14():

@@ -289,9 +289,11 @@ class StockManager:
         model_set_id: Optional[str] = None,
         param_hook=None,
         extra_manifest: Optional[Dict[str, Any]] = None,
+        shading: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Write one archetype IDF per selected building under
-        <stock_directory>/models/<model_set_id>/."""
+        <stock_directory>/models/<model_set_id>/. `shading` holds the
+        neighbor-shading settings (default: 60 m, 20 buildings, 60 surfaces)."""
         stock = self.get(stock_id)
         if stock.mode != "model":
             raise ValueError(f"Stock {stock_id!r} holds data only (mode 'data'); derive a modeling stock "
@@ -314,7 +316,7 @@ class StockManager:
             raise ValueError(f"Model set {set_id!r} already exists for stock {stock_id!r}")
         manifest = generate_models(stock, selected, climate_zone, str(out_dir),
                                    self.config.energyplus.idd_path, weather_file=epw, hvac=hvac,
-                                   param_hook=param_hook)
+                                   param_hook=param_hook, shading=shading)
         manifest["stock_id"] = stock_id
         manifest["model_set_id"] = set_id
         manifest["climate"] = climate
@@ -326,6 +328,7 @@ class StockManager:
         manifest["recipe"] = record.recipe(
             "generate_models",
             {"climate_zone": manifest["climate_zone"], "weather_file": epw, "hvac": hvac,
+             "shading": manifest["shading"]["settings"],
              "building_ids": [b.building_id for b in selected]},
             [record.input_entry("weather", epw)] if epw else [])
         sources = provenance.merge_sources(self.get_meta(stock_id).get("sources") or [],
@@ -389,6 +392,7 @@ class StockManager:
             stock_id, climate_zone=base["climate_zone"], weather_file=base.get("weather_file"),
             hvac=base.get("hvac", "template"), building_ids=ids, model_set_id=set_id,
             param_hook=retrofit.scenario_hook(spec, adopters),
+            shading=(base.get("shading") or {}).get("settings"),  # the baseline's shading, so only the measures differ
             extra_manifest=lambda m: {**extra(m), "climate": {**climate, "climate_zone": base["climate_zone"]}},
         )
 
@@ -743,7 +747,8 @@ class StockManager:
             note = (f"the models use the weather file {Path(weather).name if weather else '(unknown)'}, the "
                     f"measured data are from {data['year']}; part of any difference is weather")
         archetypes = {m["building_id"]: m.get("archetype") for m in manifest["models"]}
-        result = measured.compare(data, modeled, archetypes, p=p, weather_note=note)
+        vintages = {m["building_id"]: m.get("vintage") for m in manifest["models"]}
+        result = measured.compare(data, modeled, archetypes, p=p, weather_note=note, vintages=vintages)
         out_dir = path.parent / "comparison" / model_set_id
         out_dir.mkdir(parents=True, exist_ok=True)
         summary = {"stock_id": stock_id, "model_set_id": model_set_id, "measured_id": measured_id,
@@ -799,9 +804,12 @@ class StockManager:
         root = self.stock_dir(stock_id) / "models"
         return sorted(p.parent.name for p in root.glob("*/manifest.json")) if root.is_dir() else []
 
-    def project_record(self, stock_id: str) -> Dict[str, Any]:
+    def project_record(self, stock_id: str, compare_with: Optional[str] = None) -> Dict[str, Any]:
         """Write <stock_directory>/project_record.json: the steps, inputs (with
-        hashes), weather, model sets, results and software behind a stock."""
+        hashes), weather, model sets, results and software behind a stock.
+        With `compare_with` (another project record, such as the one this stock
+        was rerun from), also report what differs between the two: software,
+        inputs, weather, models and results."""
         self.get(stock_id)
         steps = []
         for sid in self.lineage(stock_id):
@@ -815,6 +823,7 @@ class StockManager:
                 "weather": None if not weather_info else {
                     "epw": weather_info.get("epw"), "epw_sha256": weather_info.get("epw_sha256"),
                     "source": weather_info.get("source"), "dataset": weather_info.get("dataset"),
+                    "station": (weather_info.get("station") or {}).get("station"),
                     "url": weather_info.get("url")},
             })
         model_sets = []
@@ -843,13 +852,32 @@ class StockManager:
         rec["warnings"] = warnings
         path = self.stock_dir(stock_id) / "project_record.json"
         path.write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
-        return {"stock_id": stock_id, "record_path": str(path), "steps": [s["stock_id"] for s in steps],
-                "model_sets": [{"model_set_id": m["model_set_id"], "num_models": m["num_models"],
-                                "results": [r["results_id"] for r in m["results"]]} for m in model_sets],
-                "software": {k: rec["software"][k] for k in ("ubem_mcp", "python")} | {
-                    "energyplus": rec["software"]["energyplus"]["idd_version"],
-                    "archetype_library_sha256": rec["software"]["archetype_library"]["sha256"]},
-                "attribution": rec["attribution"], "warnings": warnings}
+        out = {"stock_id": stock_id, "record_path": str(path), "steps": [s["stock_id"] for s in steps],
+               "model_sets": [{"model_set_id": m["model_set_id"], "num_models": m["num_models"],
+                               "results": [r["results_id"] for r in m["results"]]} for m in model_sets],
+               "software": {k: rec["software"][k] for k in ("ubem_mcp", "python")} | {
+                   "energyplus": rec["software"]["energyplus"]["idd_version"],
+                   "archetype_library_sha256": rec["software"]["archetype_library"]["sha256"]},
+               "attribution": rec["attribution"], "warnings": list(warnings)}
+        if compare_with:
+            other_path = Path(compare_with)
+            if other_path.is_dir():
+                other_path = other_path / "project_record.json"
+            if not other_path.is_file():
+                raise FileNotFoundError(f"No project record at {compare_with!r}")
+            comparison = record.compare_records(json.loads(other_path.read_text(encoding="utf-8")), rec)
+            comparison = {"recorded": str(other_path), "current": str(path), **comparison}
+            (self.stock_dir(stock_id) / "record_comparison.json").write_text(
+                json.dumps(comparison, indent=1, default=str), encoding="utf-8")
+            out["comparison"] = comparison
+            if not comparison["models_reproduced"]:
+                out["warnings"].append("the models differ from the compared record")
+            if comparison["results_reproduced"] is False:
+                out["warnings"].append("the results differ from the compared record; see comparison.model_sets")
+            elif comparison["results_reproduced"] is None:
+                out["warnings"].append("no model set has results in both records, so results were not compared; "
+                                       "simulate and aggregate first")
+        return out
 
     def rerun_record(self, record_path: str, id_suffix: str = "_rerun") -> Dict[str, Any]:
         """Repeat the steps in a project record under new ids (old id +
@@ -902,9 +930,22 @@ class StockManager:
             new_ids[step["stock_id"]] = new_id
             w = step.get("weather")
             if w and w.get("epw"):
-                if w.get("epw_sha256") and record.sha256_file(w["epw"]) != w["epw_sha256"]:
-                    warnings.append(f"weather file {w['epw']} has changed since the record was made")
-                self.resolve_weather(new_id, weather_file=w["epw"])
+                if Path(w["epw"]).is_file():
+                    if w.get("epw_sha256") and record.sha256_file(w["epw"]) != w["epw_sha256"]:
+                        warnings.append(f"weather file {w['epw']} has changed since the record was made")
+                    self.resolve_weather(new_id, weather_file=w["epw"])
+                elif w.get("source") == "climate.onebuilding.org" and w.get("dataset") and w.get("url"):
+                    # The file is not here (weather files are not redistributed):
+                    # download the recorded station and dataset again and check
+                    # that the provider still serves the same file.
+                    station = w.get("station") or Path(w["url"]).name.removesuffix(".zip").removesuffix(
+                        "_" + w["dataset"])
+                    info = self.resolve_weather(new_id, station=station, dataset=w["dataset"])
+                    if w.get("epw_sha256") and info.get("epw_sha256") != w["epw_sha256"]:
+                        warnings.append(f"the weather file downloaded now from {w['url']} is not the one that was "
+                                        f"recorded (its hash differs), so the models and results will differ")
+                else:
+                    raise FileNotFoundError(f"Recorded weather file not found: {w['epw']}")
 
         leaf = new_ids[rec["stock_id"]]
         order = {"generate_models": 0, "set_building_models": 1, "generate_scenario": 2}
@@ -926,7 +967,8 @@ class StockManager:
                                        model_set_id=ms["model_set_id"])
             else:
                 self.generate_models(leaf, a["climate_zone"], weather_file=a.get("weather_file"), hvac=a["hvac"],
-                                     building_ids=a["building_ids"], model_set_id=ms["model_set_id"])
+                                     building_ids=a["building_ids"], model_set_id=ms["model_set_id"],
+                                     shading=a.get("shading"))  # records made before 1.1.0 used the defaults
             new = self.model_manifest(leaf, ms["model_set_id"])
             now_hashes = {e["building_id"]: e.get("idf_sha256") for e in new["models"]}
             old_hashes = ms.get("idf_sha256") or {}

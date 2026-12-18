@@ -1,6 +1,6 @@
 # Paper materials
 
-Everything behind the numbers, tables and figures of the SoftwareX paper on UBEM-MCP v1.0.0, "UBEM-MCP: Urban building energy modeling data and simulation for AI assistants". All examples run through the UBEM-MCP Python library, which calls the same code as the MCP tools. Scripts live in `src/scripts/`; run them inside the dev container from `src/` (see the repository README).
+Everything behind the numbers, tables and figures of the SoftwareX paper on UBEM-MCP, "UBEM-MCP: Urban building energy modeling data and simulation for AI assistants". The submitted paper used v1.0.0; the checks added in its revision (second table below) used v1.1.0, whose models are byte for byte the same with the default settings. All examples run through the UBEM-MCP Python library, which calls the same code as the MCP tools. Scripts live in `src/scripts/`; run them inside the dev container from `src/` (see the repository README).
 
 ## Figures
 
@@ -23,6 +23,23 @@ The script reads only the files in `results/`. Fig. 3 draws footprints from `src
 | Sec. 3.1, 3.3 | Models regenerated from project records and compared with the simulated ones | `verify_examples.py` | `verify_examples.json` |
 | Sec. 3.2 | Data-only inventory (U3): OpenStreetMap, Pima County parcels, ComStock/ResStock | `run_data_example.py` | `data_only_inventory.json` |
 | Sec. 3.3, Table 5, Fig. 4 | Seattle benchmarking comparison (U4), with step 6 (heating fuel from the meters) | `run_measured_example.py --out <dir> --workers 4`, then `--compare-only --fuel-step` | `seattle_measured.json`, `seattle_meters_archetype_fuel.csv`, `seattle_meters_fuel_from_data.csv` |
+
+## Checks added in the revision (v1.1.0)
+
+The Supplementary Material of the paper describes each check; section numbers refer to it.
+
+| Paper | What | Script and command | Result files in `results/` |
+|---|---|---|---|
+| Sec. 2.2, 3.1; Suppl. S2 | Neighbor shading: default settings on the campus and Seattle stocks, and the campus baseline and 12 Seattle buildings rerun with no shading, no limits and a 150 m radius | `run_shading_sensitivity.py --workspace <output dir> --stock-id <stock> --reference <simulated model set> --out <file> [--sample 12 --only-limited]` | `shading_campus_default.json`, `shading_campus.json`, `shading_seattle_default.json`, `shading_seattle.json` |
+| Sec. 3.1; Suppl. S3 | The campus district in URBANopt, and the comparison by building type | `urbanopt/README.md` (Dockerfile, feature-file and result scripts), then `urbanopt/compare.py` | `urbanopt_campus_results.csv`, `urbanopt_comparison.json` |
+| Sec. 2.5; Suppl. S4 | Archetype check with the references' own weather files (Phoenix, Chicago) and with Tucson TMY3; the DOE reference models themselves in EnergyPlus 26.1 | `validate_archetypes.py --epw <file> --climate-zone <zone> --out <dir>`; `run_reference_models.py --out <dir> --archetypes <5A validation.json>` | `archetypes_2B_phoenix_tmy3.json`, `archetypes_2B_tucson_tmy3.json`, `archetypes_5A_chicago.json`, `reference_models_5A.json` |
+| Sec. 2.5; Suppl. S5 | Simulation time by archetype for the campus and Seattle batches | `runtime_by_archetype.py --workspace <output dir> --stock-id <stock> --model-set-id <set>` | `runtime_campus.json`, `runtime_seattle.json` |
+| Sec. 3.1, Table 5; Suppl. S6 | Campus study with year built 1990 and 2010 and with university buildings as medium offices | `run_sensitivity.py --geojson agent_tests/fixtures/campus.geojson --reference-year 1960 --out <dir> --cases year:1990 year:2010 archetype:secondary_school=medium_office` | `campus_sensitivity.json` |
+| Sec. 3.1; Suppl. S7 | Task `U1_district` by the same model without UBEM-MCP (a shell with Python and EnergyPlus), three runs | `agent_tests/harness/claude_code_baseline.py U1_district --model claude-opus-5-5 --repeat 3 --host-dir <dir>` (see the note in the result file on how the three runs were started) | `agent_baseline.json`, `agent_baseline_answers/` |
+| Sec. 3.3; Suppl. S8 | Seattle: degree days of 2019 against the typical-year files; error by archetype and vintage | `weather_year_check.py --epw <models' EPW> --isd-csv <NOAA ISD hourly CSV> --station-epw <airport EPW> --year 2019`; `compare_to_measured` (v1.1.0) on the example's outputs | `seattle_weather_year.json`, `seattle_by_archetype_and_vintage.json` |
+| Sec. 3.1, 4; Suppl. S9 | Campus study rerun from its October 2026 project record, simulated and compared with the recorded results | `verify_examples.py <output dir>:case_study --simulate --keep-record --workers 4` | `verify_campus_rerun.json` |
+
+The NOAA observations are public domain and are downloaded with the URL given in `weather_year_check.py`. URBANopt is NREL's (BSD-style license); its project files here were written for this comparison.
 
 Data sources and licences: OpenStreetMap (ODbL 1.0), Climate.OneBuilding.Org weather (downloaded at run time, not redistributed), Pima County parcels (requested fields: parcel number and land-use code only), City of Seattle building energy benchmarking (public domain), NREL ComStock/ResStock (CC BY 4.0), DOE Commercial Reference Buildings and residential prototypes (CC BY 4.0).
 

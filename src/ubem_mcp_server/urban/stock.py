@@ -74,9 +74,16 @@ class Building:
     def gross_floor_area_m2(self) -> Optional[float]:
         return None if self.num_floors is None else self.footprint_area_m2 * self.num_floors
 
-    def to_properties(self) -> Dict[str, Any]:
+    def to_properties(self, exact: bool = False) -> Dict[str, Any]:
+        """The building's attributes for tables and files. With `exact` (used
+        when a stock is saved), a height that rounding to centimetres would
+        change is also written in full, so that the stock reads back exactly."""
         gfa = self.gross_floor_area_m2
+        extra = {}
+        if exact and self.height_m is not None and round(self.height_m, 2) != self.height_m:
+            extra["height_m_exact"] = self.height_m
         return {
+            **extra,
             "building_id": self.building_id,
             "archetype": self.archetype,
             "use": self.use,
@@ -201,7 +208,7 @@ class BuildingStock:
                 "id": b.building_id,
                 "geometry": mapping(self.frame.to_wgs84(
                     b.full_geometry if b.full_geometry is not None else b.footprint)),
-                "properties": b.to_properties(),
+                "properties": b.to_properties(exact=True),
             })
         return {
             "type": "FeatureCollection",
@@ -468,6 +475,12 @@ def _normalize_attributes(fid, poly, props, notes, *, height_field, floors_field
 
     _, raw_height = _lookup(props, height_field, HEIGHT_FIELDS)
     height = _parse_length(raw_height, height_unit)
+    # A stock saved by to_geojson() carries its provenance list; such a stock
+    # must read back exactly as it was, so that models generated after a
+    # restart are the same as models generated in the session that loaded it.
+    reloaded = isinstance(props.get("inferred_fields"), list)
+    if reloaded and isinstance(props.get("height_m_exact"), (int, float)):
+        height = float(props["height_m_exact"])
     _, raw_floors = _lookup(props, floors_field, FLOORS_FIELDS)
     floors = _parse_int(raw_floors)
 
@@ -504,6 +517,11 @@ def _normalize_attributes(fid, poly, props, notes, *, height_field, floors_field
         height = floors * f2f
         _add(inferred, "num_floors")
         _add(inferred, "height_m")
+    elif reloaded and "num_floors" in inferred and "height_m" not in inferred:
+        # Saved stock whose floor count was inferred from a given height: the
+        # first load kept that height and the archetype's floor height (the
+        # second branch above), so the reload does too.
+        pass
     else:
         f2f = height / floors
         if not 2.2 <= f2f <= 10.0:

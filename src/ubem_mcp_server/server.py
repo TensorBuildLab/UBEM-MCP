@@ -2162,6 +2162,7 @@ async def generate_building_models(
     building_ids: Optional[List[str]] = None,
     max_buildings: Optional[int] = None,
     model_set_id: Optional[str] = None,
+    shading: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Generate an EnergyPlus archetype model (IDF) for each building of a stock
@@ -2173,7 +2174,11 @@ async def generate_building_models(
     constructions, internal loads, schedules and HVAC of its archetype, vintage
     and climate zone (DOE Commercial Reference Buildings; DOE/PNNL IECC 2006
     single-family prototype). Every assumption is listed per building in the
-    model set's manifest.json.
+    model set's manifest.json, which also records the shading settings and, per
+    building, how many neighbors and surfaces were found, used and left out.
+    Only buildings of this stock cast shade: buildings outside it, structures
+    excluded from it, trees and terrain do not, and neighbor heights are often
+    estimates. The answer's warnings say when that matters.
 
     Args:
         stock_id: Stock from load_building_stock / fetch_osm_buildings / enrich_building_stock
@@ -2188,15 +2193,22 @@ async def generate_building_models(
         archetypes / vintages / building_ids: Only generate models for these buildings
         max_buildings: Cap on the number of models (useful for a quick test)
         model_set_id: Name for this set of models; defaults to a timestamp
+        shading: Neighbor-shading settings, any of {"enabled": true, "radius_m": 60,
+                 "max_neighbors": 20, "max_surfaces": 60, "min_edge_m": 2} (the defaults).
+                 Other buildings of the stock within radius_m (edge to edge) shade a
+                 building, nearest first, up to max_neighbors; each outline edge of at
+                 least min_edge_m becomes a surface as tall as that building, and the
+                 nearest max_surfaces surfaces are kept. null removes a limit (slower
+                 runs); "enabled": false models no neighbor shading
 
     Returns:
         JSON with the model set id and directory, counts by HVAC system and zoning,
-        and any buildings that failed.
+        the shading settings with what they left out, and any buildings that failed.
     """
     result = await asyncio.to_thread(
         stock_manager.generate_models, stock_id, climate_zone, weather_file=weather_file, hvac=hvac,
         archetypes=archetypes, vintages=vintages, building_ids=building_ids,
-        max_buildings=max_buildings, model_set_id=model_set_id,
+        max_buildings=max_buildings, model_set_id=model_set_id, shading=shading,
     )
     return result
 
@@ -2213,6 +2225,7 @@ async def simulate_building_stock(
     max_buildings: Optional[int] = None,
     max_workers: Optional[int] = None,
     model_set_id: Optional[str] = None,
+    shading: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Generate archetype models for a building stock and simulate them all as a background batch
@@ -2231,14 +2244,22 @@ async def simulate_building_stock(
         max_buildings: Cap on the number of buildings (useful for a quick test)
         max_workers: Parallel EnergyPlus processes (default and upper limit: the server setting; batches run one at a time)
         model_set_id: Name for the generated model set
+        shading: Neighbor-shading settings, any of {"enabled": true, "radius_m": 60,
+                 "max_neighbors": 20, "max_surfaces": 60, "min_edge_m": 2} (the defaults).
+                 Other buildings of the stock within radius_m (edge to edge) shade a
+                 building, nearest first, up to max_neighbors; each outline edge of at
+                 least min_edge_m becomes a surface as tall as that building, and the
+                 nearest max_surfaces surfaces are kept. null removes a limit (slower
+                 runs); "enabled": false models no neighbor shading
 
     Returns:
-        JSON with the batch_id, the model set, and generation summary.
+        JSON with the batch_id, the model set, and generation summary; warnings
+        include what the shading settings left out.
     """
     gen = await asyncio.to_thread(
         stock_manager.generate_models, stock_id, climate_zone, weather_file=weather_file, hvac=hvac,
         archetypes=archetypes, vintages=vintages, building_ids=building_ids,
-        max_buildings=max_buildings, model_set_id=model_set_id,
+        max_buildings=max_buildings, model_set_id=model_set_id, shading=shading,
     )
     if not gen["weather_file"]:
         raise ValueError("No weather file. Give weather_file, call get_site_weather, or omit climate_zone "
@@ -2246,7 +2267,8 @@ async def simulate_building_stock(
     batch = _submit_model_set(stock_id, gen["model_set_id"], max_workers)
     if batch is None:
         return {"batch": None, "models": gen, "warnings": ["no models were generated; see models.failures"]}
-    return {"batch": batch, "models": gen, "next_steps": _batch_next_steps(batch["batch_id"])}
+    return {"batch": batch, "models": gen, "warnings": list(gen.get("warnings") or []),
+            "next_steps": _batch_next_steps(batch["batch_id"])}
 
 
 @ubem_tool()
@@ -2647,9 +2669,12 @@ async def compare_to_measured(stock_id: str, model_set_id: str, measured_id: str
     Reports, for each quantity: district totals measured vs modeled; NMBE and
     CV(RMSE) across meters (ASHRAE Guideline 14 formulas); the spread of
     percent errors (median, share within 10/25/50%); median error by
-    archetype; the largest differences; EUI where floor areas are known; and,
-    for monthly data, Guideline 14 monthly NMBE and CV(RMSE) per meter. Also
-    lists caveats (weather year, floor area mismatch, meters not compared).
+    archetype, and by archetype and vintage with measured and modeled EUI (a
+    gap that sits in one vintage points to that age class's assumed envelope
+    and systems, not to the archetype as a whole); the largest differences;
+    EUI where floor areas are known; and, for monthly data, Guideline 14
+    monthly NMBE and CV(RMSE) per meter. Also lists caveats (weather year,
+    floor area mismatch, meters not compared).
 
     Args:
         stock_id: Stock
@@ -2668,7 +2693,7 @@ async def compare_to_measured(stock_id: str, model_set_id: str, measured_id: str
 # ============================================================================
 
 @ubem_tool(idempotent=True)
-async def export_project_record(stock_id: str) -> Dict[str, Any]:
+async def export_project_record(stock_id: str, compare_with: Optional[str] = None) -> Dict[str, Any]:
     """
     Write a project record: everything needed to repeat a stock's analysis
 
@@ -2680,14 +2705,25 @@ async def export_project_record(stock_id: str) -> Dict[str, Any]:
     (UBEM-MCP, EnergyPlus version and build, archetype library, Python
     packages). Share it with the results so others can check or repeat them.
 
+    To check that a rerun reproduced a study's results and not only its
+    models, simulate and aggregate the rerun, then call this tool on the
+    rerun's stock with compare_with set to the original record.
+
     Args:
         stock_id: Stock whose analysis to record
+        compare_with: Path to another project record of the same study (or the
+                      stock folder holding it), for example the record a rerun
+                      was made from. The answer then has a comparison: software
+                      and package versions, changed input files, weather file,
+                      whether each model set is identical and, for model sets
+                      with results in both, whether the district numbers and the
+                      per-building and hourly tables are identical
 
     Returns:
         JSON with the record path, the steps, model sets and results it covers,
-        software versions and attribution.
+        software versions and attribution, and the comparison if asked for.
     """
-    return await asyncio.to_thread(stock_manager.project_record, stock_id)
+    return await asyncio.to_thread(stock_manager.project_record, stock_id, compare_with)
 
 
 @ubem_tool()
@@ -2705,7 +2741,11 @@ async def rerun_project_record(
     every model set and compares each model with its recorded hash. Also warns
     when the EnergyPlus version or archetype library differ from the record.
     With simulate=true the regenerated model sets are also simulated as
-    background batches; aggregate them and compare with recorded_results.
+    background batches; aggregate them, then call export_project_record on the
+    new stock with compare_with=record_path to check the results against the
+    record. If a recorded weather file from Climate.OneBuilding.Org is no
+    longer on disk it is downloaded again, with a warning if the file served
+    now is not the recorded one.
 
     Args:
         record_path: Path to project_record.json (or the stock folder holding it)
@@ -2732,7 +2772,9 @@ async def rerun_project_record(
                 continue
             batches.append({"model_set_id": ms["model_set_id"], "batch_id": batch["batch_id"]})
         result["batches"] = batches
-        result["next_steps"] = [s for b in batches for s in _batch_next_steps(b["batch_id"])]
+        result["next_steps"] = [s for b in batches for s in _batch_next_steps(b["batch_id"])] + [
+            f"then export_project_record(stock_id={result['stock_id']!r}, compare_with={record_path!r}) to check "
+            f"the results against the record"]
     else:
         result["next_steps"] = ["call again with simulate=true to also run the models, or aggregate later"]
     return result

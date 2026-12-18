@@ -82,7 +82,7 @@ class PathConfig:
 class ServerConfig:
     """Server configuration"""
     name: str = "ubem-mcp-server"
-    version: str = "1.0.0"
+    version: str = "1.1.0"
     log_level: str = "INFO"
     simulation_timeout: int = 300  # seconds
     tool_timeout: int = 60  # seconds

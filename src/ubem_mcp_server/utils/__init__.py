@@ -11,7 +11,7 @@ any required approvals from the U.S. Dept. of Energy). All rights reserved.
 See LICENSE-EnergyPlus-MCP.txt in the repository root for license details.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .schedules import ScheduleValueParser, ScheduleLanguageParser, ScheduleConverter, SimpleScheduleFormat
 from .diagrams import HVACDiagramGenerator
