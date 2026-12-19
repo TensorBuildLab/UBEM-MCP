@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ubem-mcp-server"
-version = "1.0.0"
+version = "1.1.0"
 description = "UBEM-MCP: urban building energy modeling data and simulation for AI assistants (MCP server, Python library and CLI), built on EnergyPlus"
 authors = [{name = "Liang Zhang", email = "liangzhang1@arizona.edu"}, {name = "TensorBuildLab"}]
 readme = "README.md"

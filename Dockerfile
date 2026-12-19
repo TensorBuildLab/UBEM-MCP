@@ -1,7 +1,7 @@
 # UBEM-MCP, ready to run: EnergyPlus 26.1 and the ubem-mcp package.
 #
-#   docker run --rm -i -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.0.0          # MCP server over stdio
-#   docker run --rm -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.0.0 tools      # command line
+#   docker run --rm -i -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.1.0          # MCP server over stdio
+#   docker run --rm -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.1.0 tools      # command line
 #
 # Files in the mounted folder (/data) are the workspace: inputs are read from
 # it and outputs are written to /data/outputs. For development, use the image

@@ -1,0 +1,8 @@
+# Keep text files with LF line endings on every platform, so that file hashes
+# (archetype library, fixtures, project records) are the same on Windows, macOS and Linux.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.epw text eol=lf
+*.idf text eol=lf

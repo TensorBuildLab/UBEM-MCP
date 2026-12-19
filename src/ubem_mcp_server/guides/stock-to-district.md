@@ -30,6 +30,8 @@ If the user has an assessor or parcel layer: `enrich_building_stock(stock_id="di
 
 `simulate_building_stock(stock_id="district", max_workers=4)` generates one model per building and starts a background batch; it returns at once with a `batch_id`. For a quick check first, add `max_buildings=10`. Use `hvac="ideal"` only when the user wants loads rather than equipment energy.
 
+Read the `warnings` of the answer and pass them on. Neighboring buildings shade each model (by default those within 60 m, at most 20 buildings and 60 surfaces per building); the warnings say for how many buildings these limits left walls out, what share of the neighbor heights are estimates, and how many buildings are near the edge of the stock, where buildings outside it cast no shade. In a dense district, or when cooling or solar gains are the question, consider `shading={"max_surfaces": null, "max_neighbors": null}` (slower runs) or a stock that covers a wider area.
+
 Then call `get_batch_status(batch_id="...", wait_seconds=50)`, which waits up to 50 seconds for the batch, and repeat until `is_complete` is true. Do not poll in a tight loop, and do not write your own simulation scripts: the batch handles parallel runs, failures and restarts.
 
 ## 5. Aggregate and report
@@ -39,6 +41,7 @@ Then call `get_batch_status(batch_id="...", wait_seconds=50)`, which waits up to
 - district site energy, EUI and the split by fuel and end use;
 - the peak demand and when it occurs;
 - the share of inputs that were guessed, which bounds how far the numbers can be trusted;
+- the shading warnings from step 4, if any;
 - the attribution line, for any map or report the user makes.
 
 For a single building's failure, `get_batch_results(batch_id="...", status="failed")` lists the error details.

@@ -4,7 +4,7 @@
 
 An open, model-neutral server for **urban building energy modeling (UBEM)** data and simulation, built on EnergyPlus. Through **68 tools** it takes an AI assistant, a script or a person from building footprints and parcel data to a building stock with recorded provenance, archetype or user-supplied EnergyPlus models, background batch runs, district results, retrofit scenarios, comparisons with measured energy use and NREL ComStock/ResStock reference data. It uses only the open Model Context Protocol, so it works with any MCP client and any model, and the same tools are a Python library and a command line.
 
-> **Version**: 1.0.0
+> **Version**: 1.1.0
 > **EnergyPlus Compatibility**: 26.1.0 (default; see [Building against a different EnergyPlus version](#building-against-a-different-energyplus-version))
 > **Python**: 3.10+
 
@@ -115,7 +115,7 @@ Results print as JSON; the exit code is 1 when a tool answers `ok: false`. Lists
 Each release publishes an image with EnergyPlus 26.1 and UBEM-MCP installed; only Docker is needed. The folder you mount at `/data` is the workspace: put your GeoJSON, CSV or EPW files there, and results appear in `outputs/` inside it.
 
 ```bash
-docker pull ghcr.io/tensorbuildlab/ubem-mcp:1.0.0
+docker pull ghcr.io/tensorbuildlab/ubem-mcp:1.1.0
 ```
 
 Add it to any MCP client, for example Claude Desktop (`claude_desktop_config.json`), VS Code (`.vscode/mcp.json`, key `servers`) or Cursor (`~/.cursor/mcp.json`):
@@ -125,13 +125,13 @@ Add it to any MCP client, for example Claude Desktop (`claude_desktop_config.jso
   "mcpServers": {
     "ubem": {
       "command": "docker",
-      "args": ["run", "--rm", "-i", "-v", "/path/to/your/project:/data", "ghcr.io/tensorbuildlab/ubem-mcp:1.0.0"]
+      "args": ["run", "--rm", "-i", "-v", "/path/to/your/project:/data", "ghcr.io/tensorbuildlab/ubem-mcp:1.1.0"]
     }
   }
 }
 ```
 
-The same image runs the command line: `docker run --rm -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.0.0 tools`. The sections below build a development image from source instead.
+The same image runs the command line: `docker run --rm -v "$PWD":/data ghcr.io/tensorbuildlab/ubem-mcp:1.1.0 tools`. The sections below build a development image from source instead.
 
 ### Using the MCP Server
 
@@ -447,6 +447,13 @@ Responses are summaries kept under 20,000 characters (lists are paged with `limi
 
 **Reproducible by record.** Every step that creates a stock or a model set stores its arguments and the SHA-256 of each input file; every generated model is hashed. `export_project_record` collects these for a stock's whole lineage, together with the weather file, results and software versions (UBEM-MCP, EnergyPlus version and build, the bundled archetype library and Python packages), in `project_record.json`. `rerun_project_record` repeats the steps from the same files under new ids and reports, model by model, whether the regenerated models match; it warns when an input file, the EnergyPlus version or the archetype library has changed.
 
+How the record deals with things that change over time:
+
+- **External data** (OpenStreetMap, parcel layers, benchmarking tables): every fetch is saved in the workspace with its date, query, license and SHA-256, and a rerun reads that saved copy. It never fetches again, so later edits to the source cannot change a rerun; a new fetch is a new stock with its own record.
+- **Weather files**: the file used is kept in the workspace and recorded with its station, dataset, URL and SHA-256. Weather files are not redistributed, so someone repeating a study elsewhere downloads the recorded station and dataset again; if the file served now is not the recorded one, the rerun says so.
+- **Software**: the record names the UBEM-MCP version, the EnergyPlus version and build, the Python version and platform, the versions of the main Python packages and a hash of the archetype library's content (independent of line endings). The ready-to-run image fixes EnergyPlus, and `src/uv.lock` pins every Python dependency for the development setup. A rerun under different software still runs, and lists what differs.
+- **Results, not only models**: after a rerun is simulated and aggregated, `export_project_record(stock_id=<rerun>, compare_with=<original record>)` compares the two records: software and package versions, input and weather hashes, every model set, every district number (totals, fuels, end uses, peaks) and whether the per-building and hourly result tables are the same files. `scripts/verify_examples.py --simulate` does all of this for a worked example (`paper/results/verify_campus_rerun.json`).
+
 **Guides for any client.** Step-by-step workflow guides ship inside the server, not in any one client's skill system. Each guide is offered three ways: through the `get_workflow_guide` tool (works in every MCP client), as an MCP prompt, and as an MCP resource under `ubem://guides/`. Current guides: `stock-to-district` (model a district from footprints), `retrofit-scenario` (compare a retrofit or decarbonisation scenario), `data-only` (work with building data without a model), `validate-measured` (check a model against measured energy use) and `own-models` (run your own EnergyPlus models as a batch, or mix them into a modeled district). Reference data are resources too: `ubem://archetypes`, `ubem://retrofit-measures` and `ubem://scenario-schema`, generated from the code. On connection, every client receives short server instructions on how the tools fit together.
 
 ### 📘 Guides (1 tool) — new in UBEM-MCP
@@ -491,8 +498,8 @@ Responses are summaries kept under 20,000 characters (lists are paged with `limi
 - `compare_to_measured` - Compare simulated with measured energy use: district totals, error spread, ASHRAE Guideline 14 statistics
 
 ### 🧾 Project Records (2 tools) — new in UBEM-MCP
-- `export_project_record` - Write a record of every step, input file hash, model hash, result and software version behind a stock
-- `rerun_project_record` - Repeat a recorded analysis from its input files and check that every model is identical
+- `export_project_record` - Write a record of every step, input file hash, model hash, result and software version behind a stock; with `compare_with`, compare it with another record of the same study (software, inputs, weather, models and results)
+- `rerun_project_record` - Repeat a recorded analysis from its input files and check that every model is identical; optionally simulate it again
 
 ### 🏙️ Batch Simulation (6 tools) — new in UBEM-MCP
 - `discover_idf_files` - Glob a directory for IDF files to build a batch's model list
@@ -687,7 +694,7 @@ Each building in a stock becomes an EnergyPlus model built from its footprint an
   - The footprint is extruded floor by floor. Buildings above three floors are modeled as ground, middle and top floors, with the middle floor multiplied.
   - Commercial floors get core/perimeter zoning (4.57 m perimeter zones, as in the DOE prototypes) when the footprint allows it.
   - Detailed outlines are simplified to at most 30 vertices, never changing the area by more than 5%. An outline that cannot be simplified that far is modeled as an oriented rectangle of the same area, and the manifest says so.
-  - Walls shared with an adjacent building are adiabatic party walls. The nearest walls of surrounding buildings are added as shading.
+  - Walls shared with an adjacent building are adiabatic party walls. The nearest walls of surrounding buildings are added as shading (see [Neighbor shading](#neighbor-shading)).
 - **Constructions, loads and schedules**:
   - Commercial buildings use the DOE Commercial Reference Buildings: 16 types × 3 vintages × 16 climate zones.
   - Single-family houses use the DOE/PNNL IECC 2006 single-family prototype. See [the data README](src/ubem_mcp_server/urban/data/README.md) for sources and licenses.
@@ -701,7 +708,33 @@ Each building in a stock becomes an EnergyPlus model built from its footprint an
 
 Without `climate_zone` or `weather_file`, the stock's site weather is used (see [Site Weather](#site-weather)). This returns a `batch_id`; poll it with `get_batch_status`, then aggregate the results (see [District Results](#district-results)). Each model set's `manifest.json` lists, per building, the model file, zoning, party walls, shading and every modeling assumption applied.
 
-**Validation.** `scripts/validate_archetypes.py` generates models with the reference buildings' own dimensions and compares their simulated site energy (without refrigeration) with the DOE reference results for the same climate zone. With the Tucson TMYx 2011–2025 weather file (climate zone 2B), 35 of 49 cases are within ±20% of the reference EUI and the median absolute difference is 10.1%; San Francisco (3C) and Baltimore (4A) give 11.8% and 13.5% (`paper/results/archetypes_*.json`, Fig. 2 of the paper).
+### Neighbor shading
+
+Other buildings of the same stock shade a building. The rule, with its default settings:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `radius_m` | 60 | A building is a candidate if its footprint lies within this distance of the modeled footprint, edge to edge. Buildings that touch the modeled one give party walls and cast no shade on it. |
+| `max_neighbors` | 20 | The nearest candidates are used, up to this number. |
+| `min_edge_m` | 2 | Each candidate's outline is simplified with a 1 m tolerance, and every edge at least this long becomes a vertical shading surface from the ground to that building's height. |
+| `max_surfaces` | 60 | The surfaces nearest to the modeled footprint are kept, up to this number. |
+| `enabled` | true | `false` models no neighbor shading. |
+
+Pass other values with the `shading` argument of `generate_building_models` or `simulate_building_stock`, for example `{"radius_m": 150, "max_surfaces": null}`; `null` removes a limit, at the cost of longer runs. A retrofit scenario always uses its baseline's settings.
+
+What is recorded and reported:
+
+- The model set's `manifest.json` holds the settings and the rule, and per building the neighbors found within the radius, the neighbors used, the candidate and used surfaces, how many of the used neighbors have an estimated height, and whether the building is near the edge of the stock. A building whose shading was cut short by a limit gets a note.
+- The tool's answer carries the same summary and plain-language `warnings`: how many buildings had walls or neighbors left out by the limits, what share of the neighbor heights are estimates (from floor counts or archetype defaults) and not measurements, and how many buildings are within the search radius of the edge of the stock.
+- The settings are part of the model set's recipe, so `export_project_record` stores them and `rerun_project_record` applies them again.
+
+What is not represented: buildings outside the loaded stock (so buildings near the study-area boundary see fewer neighbors than they have: load a wider area if that matters), structures excluded from the stock as unconditioned or very small, trees and terrain. Shading surfaces are opaque, non-reflecting walls of the neighbor's full height; roofs of lower neighbors and the modeled building's own form beyond its simplified footprint are not considered.
+
+`scripts/run_shading_sensitivity.py` reruns a simulated model set with other settings (no shading, no limits, a wider radius) and reports the change in district energy, cooling, heating and peak (`paper/results/shading_*.json`).
+
+**Validation.** `scripts/validate_archetypes.py` generates models with the reference buildings' own dimensions and compares their simulated site energy (without refrigeration) with the DOE reference results for the same climate zone. With the Tucson TMYx 2011–2025 weather file (climate zone 2B, whose reference city is Phoenix), 35 of 49 cases are within ±20% of the reference EUI and the median absolute difference is 10.1% (Fig. 2 of the paper). With the references' own TMY3 weather files the medians are 9.4% (Phoenix, 2B), 11.8% (San Francisco, 3C), 13.5% (Baltimore, 4A) and 12.7% (Chicago, 5A), so the weather file explains little (`paper/results/archetypes_*.json`).
+
+`scripts/run_reference_models.py` runs the 16 reference models that ship with EnergyPlus (new construction, Chicago) in the installed EnergyPlus version with the same weather. In EnergyPlus 26.1 they differ from their published results by a median of 1.2% (11 to 22% for the hospital, large hotel, warehouse and secondary school), and the archetypes differ from those reruns by a median of 11.4%: the differences come from the simpler models, not from the engine version (`paper/results/reference_models_5A.json`).
 
 Known differences:
 - Hospitals and outpatient clinics run about 50% low: one space type per building leaves out the reheat and humidification of their many space types.

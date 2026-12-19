@@ -1,0 +1,219 @@
+{
+ "input": "agent_tests/fixtures/campus.geojson",
+ "reference_year": 1960,
+ "scenario": {
+  "name": "electrify",
+  "measures": [
+   {
+    "type": "heat_pump",
+    "heating_cop": 3.3
+   },
+   {
+    "type": "heat_pump_water_heater",
+    "cop": 3.0,
+    "archetypes": [
+     "single_family"
+    ]
+   },
+   {
+    "type": "lighting",
+    "reduction": 0.4
+   }
+  ]
+ },
+ "cases": {
+  "reference": {
+   "description": "as published: buildings without a year built treated as built in 1960",
+   "buildings": 106,
+   "by_archetype": {
+    "single_family": 66,
+    "secondary_school": 31,
+    "full_service_restaurant": 3,
+    "quick_service_restaurant": 3,
+    "small_hotel": 1,
+    "medium_office": 1,
+    "small_office": 1
+   },
+   "by_vintage": {
+    "pre1980": 106
+   },
+   "gross_floor_area_m2": 164694.7,
+   "weather_epw_sha256": "6d1b2556cfc101f50dc6281b29fc910324ff0bc3798b10e42fb19c52bb3c8c80",
+   "baseline_kwh": 36488973.0,
+   "scenario_kwh": 28916027.45,
+   "savings_pct": 20.75,
+   "electricity_change_pct": -7.56,
+   "natural_gas_change_pct": -63.99,
+   "baseline_electric_peak": {
+    "kw": 9003.3,
+    "month": 6,
+    "day": 27,
+    "hour": 17
+   },
+   "scenario_electric_peak": {
+    "kw": 10835.9,
+    "month": 2,
+    "day": 6,
+    "hour": 7
+   },
+   "electric_peak_change_pct": 20.35,
+   "savings_pct_by_archetype": {
+    "full_service_restaurant": 7.36,
+    "medium_office": 16.3,
+    "quick_service_restaurant": 3.35,
+    "secondary_school": 19.51,
+    "single_family": 32.58,
+    "small_hotel": 16.89,
+    "small_office": 19.35
+   }
+  },
+  "year_1990": {
+   "description": "buildings without a year built treated as built in 1990",
+   "timings_s": {
+    "intake_and_weather_s": 0.5,
+    "baseline_s": 724.2,
+    "scenario_s": 972.5
+   },
+   "buildings": 106,
+   "by_archetype": {
+    "single_family": 66,
+    "secondary_school": 31,
+    "full_service_restaurant": 3,
+    "quick_service_restaurant": 3,
+    "small_hotel": 1,
+    "medium_office": 1,
+    "small_office": 1
+   },
+   "by_vintage": {
+    "1980_2004": 106
+   },
+   "gross_floor_area_m2": 164694.7,
+   "weather_epw_sha256": "6d1b2556cfc101f50dc6281b29fc910324ff0bc3798b10e42fb19c52bb3c8c80",
+   "baseline_kwh": 33294676.66,
+   "scenario_kwh": 27619019.2,
+   "savings_pct": 17.05,
+   "electricity_change_pct": -11.24,
+   "natural_gas_change_pct": -37.27,
+   "baseline_electric_peak": {
+    "kw": 8720.5,
+    "month": 6,
+    "day": 27,
+    "hour": 17
+   },
+   "scenario_electric_peak": {
+    "kw": 7885.9,
+    "month": 6,
+    "day": 27,
+    "hour": 17
+   },
+   "electric_peak_change_pct": -9.57,
+   "savings_pct_by_archetype": {
+    "full_service_restaurant": 7.34,
+    "medium_office": 15.25,
+    "quick_service_restaurant": 3.46,
+    "secondary_school": 13.38,
+    "single_family": 31.71,
+    "small_hotel": 18.34,
+    "small_office": 18.19
+   }
+  },
+  "year_2010": {
+   "description": "buildings without a year built treated as built in 2010",
+   "timings_s": {
+    "intake_and_weather_s": 4.0,
+    "baseline_s": 1118.5,
+    "scenario_s": 896.8
+   },
+   "buildings": 106,
+   "by_archetype": {
+    "single_family": 66,
+    "secondary_school": 31,
+    "full_service_restaurant": 3,
+    "quick_service_restaurant": 3,
+    "small_hotel": 1,
+    "medium_office": 1,
+    "small_office": 1
+   },
+   "by_vintage": {
+    "post2004": 106
+   },
+   "gross_floor_area_m2": 164694.7,
+   "weather_epw_sha256": "6d1b2556cfc101f50dc6281b29fc910324ff0bc3798b10e42fb19c52bb3c8c80",
+   "baseline_kwh": 26994908.9,
+   "scenario_kwh": 23362060.6,
+   "savings_pct": 13.46,
+   "electricity_change_pct": -11.87,
+   "natural_gas_change_pct": -20.58,
+   "baseline_electric_peak": {
+    "kw": 7107.5,
+    "month": 6,
+    "day": 27,
+    "hour": 17
+   },
+   "scenario_electric_peak": {
+    "kw": 6480.8,
+    "month": 6,
+    "day": 27,
+    "hour": 17
+   },
+   "electric_peak_change_pct": -8.82,
+   "savings_pct_by_archetype": {
+    "full_service_restaurant": 5.89,
+    "medium_office": 12.04,
+    "quick_service_restaurant": 3.51,
+    "secondary_school": 12.83,
+    "single_family": 21.75,
+    "small_hotel": 13.14,
+    "small_office": 12.45
+   }
+  },
+  "archetype_secondary_school_to_medium_office": {
+   "description": "the 31 buildings modeled as secondary_school use the medium_office archetype instead (same floors and height)",
+   "timings_s": {
+    "intake_and_weather_s": 2.6,
+    "baseline_s": 2196.3,
+    "scenario_s": 1590.6
+   },
+   "buildings": 106,
+   "by_archetype": {
+    "single_family": 66,
+    "medium_office": 32,
+    "full_service_restaurant": 3,
+    "quick_service_restaurant": 3,
+    "small_hotel": 1,
+    "small_office": 1
+   },
+   "by_vintage": {
+    "pre1980": 106
+   },
+   "gross_floor_area_m2": 164694.7,
+   "weather_epw_sha256": "6d1b2556cfc101f50dc6281b29fc910324ff0bc3798b10e42fb19c52bb3c8c80",
+   "baseline_kwh": 34459003.58,
+   "scenario_kwh": 28068070.13,
+   "savings_pct": 18.55,
+   "electricity_change_pct": -9.21,
+   "natural_gas_change_pct": -63.54,
+   "baseline_electric_peak": {
+    "kw": 8588.1,
+    "month": 7,
+    "day": 25,
+    "hour": 15
+   },
+   "scenario_electric_peak": {
+    "kw": 7630.3,
+    "month": 7,
+    "day": 25,
+    "hour": 15
+   },
+   "electric_peak_change_pct": -11.15,
+   "savings_pct_by_archetype": {
+    "full_service_restaurant": 7.36,
+    "medium_office": 15.55,
+    "quick_service_restaurant": 3.35,
+    "single_family": 32.58,
+    "small_hotel": 16.89,
+    "small_office": 19.35
+   }
+  }
+ }
+}

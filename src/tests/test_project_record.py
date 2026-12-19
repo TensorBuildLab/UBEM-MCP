@@ -61,6 +61,22 @@ def test_software_versions_name_energyplus_and_library():
     assert record.compare_software(sv, sv) == []
 
 
+def test_library_hash_does_not_depend_on_line_endings():
+    lib = record.software_versions(Config().energyplus.idd_path)["archetype_library"]
+    assert len(lib["content_sha256"]) == 64 and set(lib["files_lf"]) == set(lib["files"])
+    # A record from before 1.1.0, made from a checkout that had CRLF line endings in one file.
+    name = sorted(lib["files"])[0]
+    old = {"files": {**lib["files_lf"], name: lib["files_crlf"][name]}}
+    old["sha256"] = record.combined_hash(old["files"])
+    assert old["sha256"] != lib["sha256"] or lib["files"][name] == lib["files_crlf"][name]
+    assert record.same_library(old, lib)
+    assert record.compare_software({"archetype_library": old}, {"archetype_library": lib}) == []
+    changed = {"files": {**old["files"], name: "0" * 64}, "sha256": "1" * 64}
+    assert not record.same_library(changed, lib)
+    assert any("archetype library differs" in d
+               for d in record.compare_software({"archetype_library": changed}, {"archetype_library": lib}))
+
+
 def test_every_step_stores_a_recipe_with_input_hashes(tmp_path):
     (tmp_path / "inventory.geojson").write_text(json.dumps(INVENTORY))
     (tmp_path / "parcels.geojson").write_text(json.dumps(PARCELS))
@@ -177,3 +193,124 @@ def test_rerun_with_simulate_submits_one_batch_per_model_set(tmp_path, monkeypat
     assert submitted[0]["weather_file"] == EPW
     assert submitted[0]["metadata"] == {"stock_id": "inv_model_rerun", "model_set_id": "baseline"}
     assert submitted[0]["output_directory"].endswith("models/baseline/runs")
+
+
+# --------------------------------------------------------------------------- #
+# Shading settings in manifests and records; comparing two records
+# --------------------------------------------------------------------------- #
+
+@needs_idd
+def test_shading_settings_are_recorded_inherited_and_rerun(tmp_path):
+    mgr = _project(tmp_path)
+    base = mgr.model_manifest("inv_model", "baseline")
+    assert base["shading"]["settings"] == {"enabled": True, "radius_m": 60.0, "max_neighbors": 20,
+                                           "max_surfaces": 60, "min_edge_m": 2.0}
+    assert base["recipe"]["args"]["shading"] == base["shading"]["settings"]
+    assert all({"neighbors_in_radius", "surfaces", "near_stock_edge"} <= set(m["shading"]) for m in base["models"])
+    assert base["shading"]["buildings_near_stock_edge"] == len(base["models"])  # a small stock: all near its edge
+    assert any("excluded from the stock" in x for x in base["shading"]["not_represented"])
+
+    out = mgr.generate_models("inv_model", model_set_id="tight", shading={"max_surfaces": 1, "radius_m": 200})
+    tight = mgr.model_manifest("inv_model", "tight")
+    assert out["shading"]["settings"]["max_surfaces"] == 1 and "rule" not in out["shading"]
+    assert all(m["shading_surfaces"] == 1 for m in tight["models"])
+    assert out["shading"]["buildings_with_surfaces_left_out"] == len(tight["models"])
+    assert any("farther walls are left out" in w for w in out["warnings"])
+    assert any("edge of the stock" in w for w in out["warnings"])
+    assert any("estimated" in w for w in out["warnings"])
+
+    mgr.generate_scenario("inv_model", "tight", {"name": "led", "measures": [{"type": "lighting", "reduction": 0.4}]})
+    assert mgr.model_manifest("inv_model", "tight__led")["shading"]["settings"] == tight["shading"]["settings"]
+
+    off = mgr.generate_models("inv_model", model_set_id="unshaded", shading={"enabled": False})
+    assert off["shading"]["surfaces_used"] == 0 and any("shading is off" in w for w in off["warnings"])
+    with pytest.raises(ValueError, match="Unknown shading setting"):
+        mgr.generate_models("inv_model", model_set_id="bad", shading={"radius": 5})
+    assert not (mgr.stock_dir("inv_model") / "models" / "bad").exists()
+
+    rerun = mgr.rerun_record(mgr.project_record("inv_model")["record_path"])
+    assert rerun["reproduced"] is True, rerun["warnings"]
+    assert {m["model_set_id"] for m in rerun["model_sets"]} >= {"tight", "tight__led", "unshaded"}
+
+
+def _fake_results(mgr, stock_id, set_id, total=1000.0, row="h1,100.0"):
+    d = mgr.stock_dir(stock_id) / "models" / set_id / "results" / "latest"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "summary.json").write_text(json.dumps({
+        "created_at": record.now(), "coverage": {"buildings_with_results": 1},
+        "district": {"total_kwh": total, "by_fuel_kwh": {"electricity": total},
+                     "peak_kw": {"electricity": {"kw": 3.0, "month": 7, "day": 1, "hour": 16}}}}))
+    (d / "buildings.csv").write_text("building_id,total_kwh\n" + row + "\n")
+    (d / "district_hourly.csv").write_text("hour_of_year,electricity_kw\n1,3.0\n")
+
+
+@needs_idd
+def test_compare_with_checks_models_and_results(tmp_path):
+    mgr = _project(tmp_path)
+    path = mgr.project_record("inv_model")["record_path"]
+    mgr.rerun_record(path)
+
+    out = mgr.project_record("inv_model_rerun", compare_with=path)
+    c = out["comparison"]
+    assert c["models_reproduced"] is True and c["results_reproduced"] is None
+    assert c["inputs_changed"] == [] and c["weather_identical"] is True and c["software_differences"] == []
+    assert any("results were not compared" in w for w in out["warnings"])
+    assert (mgr.stock_dir("inv_model_rerun") / "record_comparison.json").is_file()
+
+    _fake_results(mgr, "inv_model", "baseline")
+    _fake_results(mgr, "inv_model_rerun", "baseline")
+    path = mgr.project_record("inv_model")["record_path"]
+    c = mgr.project_record("inv_model_rerun", compare_with=path)["comparison"]
+    res = [m["results"] for m in c["model_sets"] if m["model_set_id"] == "baseline"][0]
+    assert c["results_reproduced"] is True and res["district_identical"] is True
+    assert res["per_building_results_identical"] is True and res["hourly_profiles_identical"] is True
+    assert res["largest_relative_difference"] == 0.0
+
+    _fake_results(mgr, "inv_model_rerun", "baseline", total=1010.0, row="h1,101.0")
+    out = mgr.project_record("inv_model_rerun", compare_with=path)
+    res = [m["results"] for m in out["comparison"]["model_sets"] if m["model_set_id"] == "baseline"][0]
+    assert out["comparison"]["results_reproduced"] is False and res["per_building_results_identical"] is False
+    assert res["largest_relative_difference"] == pytest.approx(0.01)
+    assert res["largest_difference_in"] in ("total_kwh", "by_fuel_kwh.electricity")
+    assert any("results differ" in w for w in out["warnings"])
+
+    with pytest.raises(FileNotFoundError):
+        mgr.project_record("inv_model_rerun", compare_with=str(tmp_path / "nope.json"))
+
+
+def test_compare_results_without_table_hashes_falls_back_to_district_numbers():
+    old = {"results_id": "latest", "district": {"total_kwh": 10.0, "by_fuel_kwh": {"electricity": 10.0}}}
+    new = {"results_id": "latest", "district": {"total_kwh": 10.0, "by_fuel_kwh": {"electricity": 10.0}}}
+    out = record.compare_results(old, new)
+    assert out["district_identical"] is True and out["per_building_results_identical"] is None
+    new["district"]["by_fuel_kwh"]["natural_gas"] = 1.0  # a number the record does not have
+    out = record.compare_results(old, new)
+    assert out["district_identical"] is False and out["largest_relative_difference"] is None
+
+
+@needs_idd
+def test_models_are_the_same_after_a_restart(tmp_path):
+    """A stock reloaded from disk must give the models it gave in the session that loaded it."""
+    from .test_urban_stock import fc, feature, rect
+
+    (tmp_path / "blocks.geojson").write_text(json.dumps(fc(
+        # floors and a height that centimetre rounding would change (40 ft)
+        feature(rect(0, 0, 30, 20), building="office", id="a", **{"building:levels": "3", "height": "12.192"}),
+        # height only: the floor count is inferred from it
+        feature(rect(40, 0, 30, 20), building="office", id="b", height="10"),
+        # height only and implausibly low: kept as given on the first load
+        feature(rect(0, 30, 12, 10), building="house", id="c", height="1"),
+    )))
+    mgr = _manager(tmp_path)
+    mgr.load_from_file(str(tmp_path / "blocks.geojson"), stock_id="s")
+    mgr.resolve_weather("s", weather_file=EPW)
+    mgr.generate_models("s", model_set_id="in_session")
+    first = {b.building_id: (b.num_floors, b.floor_to_floor_m, b.height_m) for b in mgr.get("s").buildings}
+
+    fresh = _manager(tmp_path)  # a new server process: the stock is read from disk
+    again = {b.building_id: (b.num_floors, b.floor_to_floor_m, b.height_m) for b in fresh.get("s").buildings}
+    assert again == first
+    assert first["c"][2] == 1.0 and first["a"][2] == 12.192
+    fresh.generate_models("s", model_set_id="after_restart")
+    a, b = fresh.model_manifest("s", "in_session"), fresh.model_manifest("s", "after_restart")
+    assert a["models_sha256"] == b["models_sha256"]

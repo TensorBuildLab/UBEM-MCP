@@ -1,0 +1,268 @@
+{
+ "workspace": "outputs/release/case_study",
+ "stock_id": "case_study_r1_0",
+ "reference_model_set": "baseline",
+ "reference_shading": {
+  "settings": {
+   "enabled": true,
+   "radius_m": 60.0,
+   "max_neighbors": 20,
+   "max_surfaces": 60,
+   "min_edge_m": 2.0
+  },
+  "rule": "other buildings of the stock within radius_m of the footprint (edge to edge), nearest first, up to max_neighbors; each outline edge of at least min_edge_m is a vertical surface up to that building's height; the nearest max_surfaces surfaces are kept; buildings that touch give party walls and no shade",
+  "buildings": 106,
+  "buildings_with_shading": 106,
+  "surfaces_used": 5592,
+  "surfaces_left_out": 1772,
+  "buildings_with_surfaces_left_out": 60,
+  "buildings_with_neighbors_left_out": 0,
+  "buildings_near_stock_edge": 65,
+  "neighbor_heights_estimated_share": 1.0,
+  "not_represented": [
+   "buildings outside the stock",
+   "trees and terrain",
+   "the 10 structure(s) excluded from the stock (see excluded.json)"
+  ]
+ },
+ "buildings_in_reference": 106,
+ "buildings_compared": 106,
+ "selection": "all buildings",
+ "reference_electric_peak": {
+  "kw": 9003.330880612304,
+  "hour_of_year": 4265,
+  "month": 6,
+  "day": 27,
+  "hour": 17
+ },
+ "variants": {
+  "none": {
+   "settings": {
+    "enabled": false,
+    "radius_m": 60.0,
+    "max_neighbors": 20,
+    "max_surfaces": 60,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 0,
+    "surfaces_used": 0,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 106,
+   "models_simulated_s": 696.1,
+   "buildings_with_results": 106,
+   "total_kwh": {
+    "reference": 36488973.0,
+    "variant": 36523573.0,
+    "change_pct": 0.095
+   },
+   "electricity_kwh": {
+    "reference": 27958810.4,
+    "variant": 28027777.9,
+    "change_pct": 0.247
+   },
+   "natural_gas_kwh": {
+    "reference": 8530162.6,
+    "variant": 8495795.2,
+    "change_pct": -0.403
+   },
+   "cooling_kwh": {
+    "reference": 8825666.8,
+    "variant": 8878326.0,
+    "change_pct": 0.597
+   },
+   "heating_kwh": {
+    "reference": 4920753.2,
+    "variant": 4886382.0,
+    "change_pct": -0.698
+   },
+   "fans_kwh": {
+    "reference": 3198147.9,
+    "variant": 3214459.9,
+    "change_pct": 0.51
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 106,
+     "median": 0.03,
+     "min": -2.59,
+     "max": 2.45
+    },
+    "cooling_kwh": {
+     "n": 106,
+     "median": 0.68,
+     "min": -0.07,
+     "max": 6.25
+    },
+    "heating_kwh": {
+     "n": 106,
+     "median": -0.3,
+     "min": -17.01,
+     "max": 3.9
+    }
+   },
+   "electric_peak": {
+    "kw": 9023.75806953452,
+    "month": 6,
+    "day": 27,
+    "hour": 17,
+    "change_pct": 0.227
+   }
+  },
+  "uncapped": {
+   "settings": {
+    "enabled": true,
+    "radius_m": 60.0,
+    "max_neighbors": null,
+    "max_surfaces": null,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 106,
+    "surfaces_used": 7364,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 61,
+   "models_simulated_s": 495.8,
+   "buildings_with_results": 106,
+   "total_kwh": {
+    "reference": 36488973.0,
+    "variant": 36488607.9,
+    "change_pct": -0.001
+   },
+   "electricity_kwh": {
+    "reference": 27958810.4,
+    "variant": 27957917.9,
+    "change_pct": -0.003
+   },
+   "natural_gas_kwh": {
+    "reference": 8530162.6,
+    "variant": 8530690.0,
+    "change_pct": 0.006
+   },
+   "cooling_kwh": {
+    "reference": 8825666.8,
+    "variant": 8824957.8,
+    "change_pct": -0.008
+   },
+   "heating_kwh": {
+    "reference": 4920753.2,
+    "variant": 4921280.5,
+    "change_pct": 0.011
+   },
+   "fans_kwh": {
+    "reference": 3198147.9,
+    "variant": 3197964.3,
+    "change_pct": -0.006
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 61,
+     "median": 0.0,
+     "min": -0.05,
+     "max": 0.12
+    },
+    "cooling_kwh": {
+     "n": 61,
+     "median": -0.0,
+     "min": -0.24,
+     "max": 0.0
+    },
+    "heating_kwh": {
+     "n": 61,
+     "median": 0.0,
+     "min": -0.0,
+     "max": 0.33
+    }
+   },
+   "electric_peak": {
+    "kw": 9003.181570755354,
+    "month": 6,
+    "day": 27,
+    "hour": 17,
+    "change_pct": -0.002
+   }
+  },
+  "wide": {
+   "settings": {
+    "enabled": true,
+    "radius_m": 150.0,
+    "max_neighbors": null,
+    "max_surfaces": null,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 106,
+    "surfaces_used": 23696,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 106,
+   "models_simulated_s": 1141.7,
+   "buildings_with_results": 106,
+   "total_kwh": {
+    "reference": 36488973.0,
+    "variant": 36488107.8,
+    "change_pct": -0.002
+   },
+   "electricity_kwh": {
+    "reference": 27958810.4,
+    "variant": 27956236.4,
+    "change_pct": -0.009
+   },
+   "natural_gas_kwh": {
+    "reference": 8530162.6,
+    "variant": 8531871.4,
+    "change_pct": 0.02
+   },
+   "cooling_kwh": {
+    "reference": 8825666.8,
+    "variant": 8823605.0,
+    "change_pct": -0.023
+   },
+   "heating_kwh": {
+    "reference": 4920753.2,
+    "variant": 4922469.1,
+    "change_pct": 0.035
+   },
+   "fans_kwh": {
+    "reference": 3198147.9,
+    "variant": 3197628.5,
+    "change_pct": -0.016
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 106,
+     "median": 0.0,
+     "min": -0.15,
+     "max": 0.12
+    },
+    "cooling_kwh": {
+     "n": 106,
+     "median": -0.01,
+     "min": -0.26,
+     "max": -0.0
+    },
+    "heating_kwh": {
+     "n": 106,
+     "median": 0.01,
+     "min": -0.21,
+     "max": 0.48
+    }
+   },
+   "electric_peak": {
+    "kw": 9002.969943001059,
+    "month": 6,
+    "day": 27,
+    "hour": 17,
+    "change_pct": -0.004
+   }
+  }
+ }
+}

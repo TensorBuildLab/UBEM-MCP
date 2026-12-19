@@ -7,8 +7,8 @@ authors:
     given-names: Liang
     email: liangzhang1@arizona.edu
     affiliation: "Department of Civil and Architectural Engineering and Mechanics, University of Arizona"
-version: 1.0.0
-date-released: 2026-10-26
+version: 1.1.0
+date-released: 2026-12-18
 license: BSD-3-Clause
 repository-code: "https://github.com/TensorBuildLab/UBEM-MCP"
 url: "https://github.com/TensorBuildLab/UBEM-MCP"

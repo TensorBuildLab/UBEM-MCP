@@ -1,0 +1,72 @@
+{
+ "stock_id": "case_study",
+ "model_set_id": "baseline",
+ "batch_id": "607d34ecaadc",
+ "energyplus": "26.1.0",
+ "workers": 4,
+ "buildings": 106,
+ "failed": 0,
+ "wall_clock_s": 1831,
+ "summed_simulation_s": 6915,
+ "speedup_over_serial": 3.78,
+ "buildings_per_hour": 208,
+ "median_s_per_building": 31.5,
+ "by_archetype": {
+  "secondary_school": {
+   "buildings": 31,
+   "median_zones": 2,
+   "median_floor_area_m2": 1672,
+   "median_s": 58.6,
+   "max_s": 429.1,
+   "sum_s": 4276
+  },
+  "single_family": {
+   "buildings": 66,
+   "median_zones": 1.0,
+   "median_floor_area_m2": 225,
+   "median_s": 28.9,
+   "max_s": 42.6,
+   "sum_s": 1957
+  },
+  "medium_office": {
+   "buildings": 1,
+   "median_zones": 36,
+   "median_floor_area_m2": 18587,
+   "median_s": 228.3,
+   "max_s": 228.3,
+   "sum_s": 228
+  },
+  "small_hotel": {
+   "buildings": 1,
+   "median_zones": 33,
+   "median_floor_area_m2": 5689,
+   "median_s": 170.8,
+   "max_s": 170.8,
+   "sum_s": 171
+  },
+  "full_service_restaurant": {
+   "buildings": 3,
+   "median_zones": 1,
+   "median_floor_area_m2": 192,
+   "median_s": 27.1,
+   "max_s": 66.4,
+   "sum_s": 116
+  },
+  "small_office": {
+   "buildings": 1,
+   "median_zones": 11,
+   "median_floor_area_m2": 1656,
+   "median_s": 88.5,
+   "max_s": 88.5,
+   "sum_s": 88
+  },
+  "quick_service_restaurant": {
+   "buildings": 3,
+   "median_zones": 1,
+   "median_floor_area_m2": 256,
+   "median_s": 25.4,
+   "max_s": 32.0,
+   "sum_s": 79
+  }
+ }
+}

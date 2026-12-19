@@ -1,0 +1,33 @@
+{
+ "stock": "campus (case_study), model set baseline",
+ "models": 106,
+ "excluded_structures": 10,
+ "identical_to_v1.0.0_models": 106,
+ "shading": {
+  "settings": {
+   "enabled": true,
+   "radius_m": 60.0,
+   "max_neighbors": 20,
+   "max_surfaces": 60,
+   "min_edge_m": 2.0
+  },
+  "buildings": 106,
+  "buildings_with_shading": 106,
+  "surfaces_used": 5592,
+  "surfaces_left_out": 1772,
+  "buildings_with_surfaces_left_out": 60,
+  "buildings_with_neighbors_left_out": 0,
+  "buildings_near_stock_edge": 65,
+  "neighbor_heights_estimated_share": 1.0,
+  "not_represented": [
+   "buildings outside the stock",
+   "trees and terrain",
+   "the 10 structure(s) excluded from the stock (see excluded.json)"
+  ]
+ },
+ "warnings": [
+  "shading: 60 of 106 buildings have more than 60 neighbor walls within 60 m; the nearest 60 are modeled and 1772 farther walls are left out (raise shading.max_surfaces, or set it to null, to include them)",
+  "shading: 100% of the neighbor heights used for shading are estimated (from floor counts or archetype defaults), not measured",
+  "shading: 65 of 106 buildings are within 60 m of the edge of the stock; buildings outside the stock cast no shade in the models, so load a wider area if they matter"
+ ]
+}

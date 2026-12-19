@@ -15,7 +15,7 @@ from ubem_mcp_server.config import Config
 from ubem_mcp_server.urban import library
 from ubem_mcp_server.urban.archetypes import ARCHETYPES, VINTAGES
 from ubem_mcp_server.urban.modelgen import (
-    ModelBuilder, Neighbor, core_perimeter, party_wall_heights, representative_floors,
+    ModelBuilder, Neighbor, ShadingSettings, core_perimeter, party_wall_heights, representative_floors,
 )
 from ubem_mcp_server.urban.stock import Building
 
@@ -187,6 +187,52 @@ def test_row_house_party_wall_and_shading():
     assert text.count("Party wall") >= 3  # construction + one adiabatic wall per floor
     assert mb.info.shading_surfaces == 4  # the detached neighbor's four walls; the attached one is skipped
     assert _count(text, "ZoneInfiltration:EffectiveLeakageArea") == 2
+
+
+def test_shading_settings_defaults_and_validation():
+    assert ShadingSettings.from_spec(None) == ShadingSettings.from_spec({}) == ShadingSettings()
+    assert ShadingSettings().to_dict() == {"enabled": True, "radius_m": 60.0, "max_neighbors": 20,
+                                           "max_surfaces": 60, "min_edge_m": 2.0}
+    s = ShadingSettings.from_spec({"radius_m": 100, "max_surfaces": None})
+    assert (s.radius_m, s.max_surfaces, s.max_neighbors) == (100, None, 20)
+    for bad in ({"radius": 60}, {"radius_m": -1}, {"radius_m": 9999}, {"max_surfaces": 0},
+                {"max_neighbors": 2.5}, {"enabled": "no"}, {"min_edge_m": True}, "none"):
+        with pytest.raises(ValueError):
+            ShadingSettings.from_spec(bad)
+
+
+@needs_idd
+def test_shading_limits_are_applied_and_recorded():
+    from ubem_mcp_server.urban.idd import load_idd
+
+    idd, params = load_idd(IDD_PATH), library.resolve("small_office", "post2004", "2B")
+    b = _building(box(0, 0, 10, 10))
+    # Detached neighbors 5, 15, 25 and 70 m away; the first has an estimated height.
+    neighbors = [Neighbor(box(15, 0, 25, 10), 6.0, True), Neighbor(box(-25, 0, -15, 10), 9.0),
+                 Neighbor(box(0, 35, 10, 45), 6.0), Neighbor(box(80, 0, 90, 10), 6.0)]
+
+    def build(**settings):
+        mb = ModelBuilder(idd, params, shading=ShadingSettings.from_spec(settings))
+        return mb, mb.build(b, neighbors)
+
+    mb, text = build()
+    assert mb.info.shading == {"neighbors_in_radius": 3, "neighbors_used": 3, "candidate_surfaces": 12,
+                               "surfaces": 12, "neighbors_with_estimated_height": 1}
+    assert _count(text, "Shading:Building:Detailed") == mb.info.shading_surfaces == 12
+    assert not any("shading limited" in n for n in mb.info.notes)
+
+    mb, text = build(max_neighbors=2, max_surfaces=5)
+    assert (mb.info.shading["neighbors_used"], mb.info.shading["candidate_surfaces"]) == (2, 8)
+    assert _count(text, "Shading:Building:Detailed") == mb.info.shading["surfaces"] == 5
+    assert any("nearest 2 of 3 buildings within 60 m" in n for n in mb.info.notes)
+    assert any("nearest 5 of 8 neighbor walls" in n for n in mb.info.notes)
+
+    mb, text = build(radius_m=100, max_neighbors=None, max_surfaces=None)
+    assert mb.info.shading["neighbors_in_radius"] == 4 and _count(text, "Shading:Building:Detailed") == 16
+
+    mb, text = build(enabled=False)
+    assert _count(text, "Shading:Building:Detailed") == 0 and mb.info.shading_surfaces == 0
+    assert mb.info.shading["neighbors_in_radius"] == 3 and mb.info.shading["neighbors_used"] == 0
 
 
 @needs_idd

@@ -286,14 +286,32 @@ def _spread(errors: Iterable[Optional[float]]) -> Optional[Dict[str, Any]]:
 PLAUSIBLE_EUI_KWH_M2 = (10.0, 2000.0)
 
 
+def _group_stats(rows: List[Dict[str, Any]], main_key: str) -> Dict[str, Any]:
+    """Median errors of a group of meters, in total energy and, where floor areas are known, in EUI."""
+    out: Dict[str, Any] = {"meters": len(rows),
+                           "median_percent_error": round(statistics.median(r["percent_error"][main_key]
+                                                                           for r in rows), 1)}
+    eui = [r["eui_kwh_m2"] for r in rows if r.get("eui_kwh_m2") and r["eui_kwh_m2"]["measured"]]
+    if eui:
+        out["median_measured_eui_kwh_m2"] = round(statistics.median(e["measured"] for e in eui), 1)
+        out["median_modeled_eui_kwh_m2"] = round(statistics.median(e["modeled"] for e in eui), 1)
+        out["median_eui_percent_error"] = round(statistics.median(
+            100.0 * (e["modeled"] / e["measured"] - 1.0) for e in eui), 1)
+    return out
+
+
 def compare(dataset: Dict[str, Any], modeled: Dict[str, Dict[str, Any]], archetypes: Dict[str, Optional[str]],
-            p: int = 1, weather_note: Optional[str] = None) -> Dict[str, Any]:
+            p: int = 1, weather_note: Optional[str] = None,
+            vintages: Optional[Dict[str, Optional[str]]] = None) -> Dict[str, Any]:
     """Compare measured groups with modeled buildings.
 
     `modeled[building_id]` = {"annual_kwh": {fuel: kWh}, "monthly_kwh": {fuel: [12]}, "floor_area_m2"}.
     Meters whose measured EUI is implausible are listed but left out of the
-    statistics.
+    statistics. With `vintages` (building_id -> vintage), errors are also
+    grouped by archetype and vintage, which shows whether a gap belongs to an
+    archetype as a whole or to the age class it was given.
     """
+    vintages = vintages or {}
     rows, skipped = [], []
     for g in dataset["groups"]:
         missing = [b for b in g["building_ids"] if b not in modeled]
@@ -310,6 +328,7 @@ def compare(dataset: Dict[str, Any], modeled: Dict[str, Dict[str, Any]], archety
         area_model = sum(m.get("floor_area_m2") or 0.0 for m in mods)
         row: Dict[str, Any] = {"group_id": g["group_id"], "building_ids": g["building_ids"],
                                "archetypes": sorted({archetypes.get(b) or "unknown" for b in g["building_ids"]}),
+                               "vintages": sorted({vintages.get(b) or "unknown" for b in g["building_ids"]}),
                                "measured_kwh": {}, "modeled_kwh": {}, "percent_error": {}}
         meas_annual = dict(g["annual_kwh"])
         if "total" not in meas_annual and set(meas_annual) - {"total"}:
@@ -361,9 +380,12 @@ def compare(dataset: Dict[str, Any], modeled: Dict[str, Dict[str, Any]], archety
     main_key = "total" if "total" in keys else ("total_of_measured_fuels" if "total_of_measured_fuels" in keys
                                                  else (keys[0] if keys else None))
     by_arch: Dict[str, List[float]] = {}
+    by_arch_vintage: Dict[str, List[Dict[str, Any]]] = {}
     for r in rows:
         if main_key and len(r["archetypes"]) == 1 and r["percent_error"].get(main_key) is not None:
             by_arch.setdefault(r["archetypes"][0], []).append(r["percent_error"][main_key])
+            if vintages and len(r["vintages"]) == 1:
+                by_arch_vintage.setdefault(f"{r['archetypes'][0]} / {r['vintages'][0]}", []).append(r)
     caveats = []
     if weather_note:
         caveats.append(weather_note)
@@ -385,6 +407,8 @@ def compare(dataset: Dict[str, Any], modeled: Dict[str, Dict[str, Any]], archety
         "district": district, "across_meters_guideline14": across, "percent_error_spread": spread,
         "by_archetype": {a: {"meters": len(v), "median_percent_error": round(statistics.median(v), 1)}
                          for a, v in sorted(by_arch.items())},
+        **({"by_archetype_and_vintage": {k: _group_stats(v, main_key) for k, v in sorted(by_arch_vintage.items())}}
+           if by_arch_vintage else {}),
         "largest_differences": [{"group_id": r["group_id"], "building_ids": r["building_ids"][:5],
                                  "archetypes": r["archetypes"], "percent_error": r["percent_error"].get(main_key)}
                                 for r in sorted((r for r in rows if r["percent_error"].get(main_key) is not None),

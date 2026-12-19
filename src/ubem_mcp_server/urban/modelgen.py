@@ -46,6 +46,57 @@ SLAB_F_FACTOR = 1.264  # W/m-K, uninsulated slab-on-grade (0.73 Btu/h-ft-F)
 
 HVAC_SYSTEMS = ("template", "ideal")
 
+
+@dataclass(frozen=True)
+class ShadingSettings:
+    """Which neighboring buildings become shading surfaces of a model.
+
+    Every other building of the stock whose footprint lies within `radius_m`
+    of the modeled footprint (edge to edge) and does not touch it is a
+    candidate, nearest first, up to `max_neighbors` buildings. Each
+    candidate's outline is simplified (1 m tolerance) and every edge of at
+    least `min_edge_m` becomes a vertical surface from the ground to that
+    building's height. The surfaces nearest to the modeled footprint are
+    kept, up to `max_surfaces`. A limit of None means no limit;
+    enabled=False adds no shading surfaces. Buildings that touch the modeled
+    one give party walls instead and cast no shade on it.
+    """
+    enabled: bool = True
+    radius_m: float = SHADING_RADIUS_M
+    max_neighbors: Optional[int] = MAX_SHADING_NEIGHBORS
+    max_surfaces: Optional[int] = MAX_SHADING_SURFACES
+    min_edge_m: float = MIN_SHADING_EDGE_M
+
+    @classmethod
+    def from_spec(cls, spec) -> "ShadingSettings":
+        """Settings from a dict of any of the fields (None or {} gives the defaults)."""
+        if spec is None:
+            return cls()
+        if isinstance(spec, cls):
+            return spec
+        if not isinstance(spec, dict):
+            raise ValueError("shading must be an object such as {\"radius_m\": 60, \"max_surfaces\": 60}")
+        known = {"enabled", "radius_m", "max_neighbors", "max_surfaces", "min_edge_m"}
+        unknown = set(spec) - known
+        if unknown:
+            raise ValueError(f"Unknown shading setting(s) {sorted(unknown)}; valid: {sorted(known)}")
+        out = cls(**spec)
+        if not isinstance(out.enabled, bool):
+            raise ValueError("shading.enabled must be true or false")
+        for name, lo, hi in (("radius_m", 0.0, 500.0), ("min_edge_m", 0.0, 100.0)):
+            value = getattr(out, name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not lo <= value <= hi:
+                raise ValueError(f"shading.{name} must be a number from {lo:g} to {hi:g} (m)")
+        for name in ("max_neighbors", "max_surfaces"):
+            value = getattr(out, name)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                raise ValueError(f"shading.{name} must be a positive whole number, or null for no limit")
+        return out
+
+    def to_dict(self) -> Dict[str, object]:
+        return {"enabled": self.enabled, "radius_m": self.radius_m, "max_neighbors": self.max_neighbors,
+                "max_surfaces": self.max_surfaces, "min_edge_m": self.min_edge_m}
+
 # ASHRAE Fundamentals effective-leakage-area model coefficients for 1/2/3+
 # story buildings, wind coefficient for shelter class 3 (typical suburban).
 _STACK_COEF = {1: 0.000145, 2: 0.000290, 3: 0.000435}
@@ -56,6 +107,7 @@ _WIND_COEF = {1: 0.000174, 2: 0.000231, 3: 0.000271}
 class Neighbor:
     footprint: Polygon
     height_m: float
+    height_estimated: bool = False  # the height was inferred (e.g. from a floor count), not given by the data
 
 
 @dataclass
@@ -76,6 +128,10 @@ class ModelInfo:
     zoning: str = ""
     party_walls: int = 0
     shading_surfaces: int = 0
+    # What the shading step found and kept: neighbors within the search radius,
+    # neighbors used, candidate and used surfaces, and how many of the used
+    # neighbors have an estimated height.
+    shading: Dict[str, int] = field(default_factory=dict)
     windows: int = 0
     notes: List[str] = field(default_factory=list)
 
@@ -221,12 +277,14 @@ def _flat(vertices):
 # --------------------------------------------------------------------------- #
 
 class ModelBuilder:
-    def __init__(self, idd: IDD, params: ArchetypeParams, hvac: str = "template"):
+    def __init__(self, idd: IDD, params: ArchetypeParams, hvac: str = "template",
+                 shading: Optional[ShadingSettings] = None):
         if hvac not in HVAC_SYSTEMS:
             raise ValueError(f"hvac must be one of {HVAC_SYSTEMS}")
         self.idd = idd
         self.p = params
         self.hvac = hvac
+        self.shading = shading or ShadingSettings()
         self.w = IDFWriter(idd)
         self.info = ModelInfo()
 
@@ -470,9 +528,21 @@ class ModelBuilder:
         }, extensible=_flat(vertices))
 
     def _shading(self, footprint: Polygon, neighbors: Sequence[Neighbor]):
-        near = sorted(
-            (nb for nb in neighbors if 0 < nb.footprint.distance(footprint) <= SHADING_RADIUS_M),
-            key=lambda nb: nb.footprint.distance(footprint))[:MAX_SHADING_NEIGHBORS]
+        s = self.shading
+        in_radius = sorted(
+            (nb for nb in neighbors if 0 < nb.footprint.distance(footprint) <= s.radius_m),
+            key=lambda nb: nb.footprint.distance(footprint))
+        near = in_radius if s.max_neighbors is None else in_radius[:s.max_neighbors]
+        info = self.info.shading = {"neighbors_in_radius": len(in_radius), "neighbors_used": 0,
+                                    "candidate_surfaces": 0, "surfaces": 0,
+                                    "neighbors_with_estimated_height": 0}
+        if not s.enabled:
+            return
+        info["neighbors_used"] = len(near)
+        info["neighbors_with_estimated_height"] = sum(1 for nb in near if nb.height_estimated)
+        if len(in_radius) > len(near):
+            self.info.notes.append(f"shading limited to the nearest {len(near)} of {len(in_radius)} "
+                                   f"buildings within {s.radius_m:g} m")
         # Candidate shading walls from simplified neighbor outlines, nearest
         # first; walls touching this building (party walls) cast no shadow on it.
         band = footprint.exterior.buffer(PARTY_WALL_TOLERANCE_M)
@@ -481,16 +551,19 @@ class ModelBuilder:
             poly = _simplified(nb.footprint, 1.0) or orient(nb.footprint, 1.0)
             for k, (a, b) in enumerate(_edges(poly)):
                 edge = LineString([a, b])
-                if edge.length < MIN_SHADING_EDGE_M or edge.within(band):
+                if edge.length < s.min_edge_m or edge.within(band):
                     continue
                 walls.append((edge.distance(footprint), f"Neighbor{i + 1}_Wall{k + 1}", a, b, nb.height_m))
         walls.sort(key=lambda x: x[0])
-        if len(walls) > MAX_SHADING_SURFACES:
-            self.info.notes.append(f"shading limited to the nearest {MAX_SHADING_SURFACES} of {len(walls)} neighbor walls")
-        for _, name, a, b, h in walls[:MAX_SHADING_SURFACES]:
+        info["candidate_surfaces"] = len(walls)
+        kept = walls if s.max_surfaces is None else walls[:s.max_surfaces]
+        if len(walls) > len(kept):
+            self.info.notes.append(f"shading limited to the nearest {len(kept)} of {len(walls)} neighbor walls")
+        for _, name, a, b, h in kept:
             self.w.add("Shading:Building:Detailed", {"Name": name, "Number of Vertices": 4},
                        extensible=_flat(_wall_vertices(a, b, 0.0, h)))
             self.info.shading_surfaces += 1
+        info["surfaces"] = self.info.shading_surfaces
 
     # -- loads ----------------------------------------------------------------
 

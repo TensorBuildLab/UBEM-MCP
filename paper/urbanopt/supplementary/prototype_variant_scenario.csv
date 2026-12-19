@@ -1,0 +1,5 @@
+Feature Id,Feature Name,Mapper Class
+way_237187090,way_237187090,URBANopt::Scenario::BaselineSmallHotelMapper
+way_244908251,way_244908251,URBANopt::Scenario::BaselineQuickServiceRestaurantMapper
+way_244908252,way_244908252,URBANopt::Scenario::BaselineQuickServiceRestaurantMapper
+way_399725109,way_399725109,URBANopt::Scenario::BaselineQuickServiceRestaurantMapper
