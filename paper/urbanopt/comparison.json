@@ -1,0 +1,440 @@
+{
+ "versions": {
+  "urbanopt_cli": "1.3.0",
+  "openstudio": "3.10.0",
+  "energyplus": "EnergyPlus, Version 25.1.0-1c11a3d85f, YMD=2026.12.18 20:07",
+  "openstudio_standards": "0.8.2",
+  "ubem_mcp": "1.0.0 (published campus results)",
+  "ubem_mcp_energyplus": "26.1.0"
+ },
+ "sample": {
+  "requested": 29,
+  "finished": 28,
+  "failed": [
+   {
+    "building_id": "way_399725111",
+    "archetype": "full_service_restaurant",
+    "note": "EnergyPlus fatal error: Temperature (high) out of bounds [500.05] for zone=\"BUILDING STORY 1 THERMALZONE 2\", for surface=\"SURFACE 14\""
+   }
+  ],
+  "district_buildings": 106,
+  "selection": "all restaurants, the hotel and the offices (9); 10 of the 31 buildings modeled as secondary schools and 10 of the 66 houses, spread over floor area"
+ },
+ "by_archetype": {
+  "full_service_restaurant": {
+   "buildings": 2,
+   "floor_area_m2": 360.0,
+   "urbanopt_kwh": 520733,
+   "ubem_mcp_kwh": 530415,
+   "urbanopt_eui_kwh_m2": 1446.5,
+   "ubem_mcp_eui_kwh_m2": 1473.4,
+   "difference_pct": -1.8,
+   "per_building_difference_pct": {
+    "min": -7.8,
+    "max": 3.5,
+    "median": -2.2
+   },
+   "urbanopt_electricity_kwh": 356606,
+   "urbanopt_natural_gas_kwh": 164131,
+   "ubem_mcp_electricity_kwh": 306118,
+   "ubem_mcp_natural_gas_kwh": 224297,
+   "urbanopt_median_run_s": 294,
+   "urbanopt_median_zones": 5.0,
+   "urbanopt_prototypes": [
+    "FullServiceRestaurant"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ],
+   "same_doe_prototype_in_both_tools": true
+  },
+  "medium_office": {
+   "buildings": 1,
+   "floor_area_m2": 18587.3,
+   "urbanopt_kwh": 3721281,
+   "ubem_mcp_kwh": 3751025,
+   "urbanopt_eui_kwh_m2": 200.2,
+   "ubem_mcp_eui_kwh_m2": 201.8,
+   "difference_pct": -0.8,
+   "per_building_difference_pct": {
+    "min": -0.8,
+    "max": -0.8,
+    "median": -0.8
+   },
+   "urbanopt_electricity_kwh": 3400192,
+   "urbanopt_natural_gas_kwh": 321089,
+   "ubem_mcp_electricity_kwh": 3646037,
+   "ubem_mcp_natural_gas_kwh": 104988,
+   "urbanopt_median_run_s": 767,
+   "urbanopt_median_zones": 57.0,
+   "urbanopt_prototypes": [
+    "MediumOffice"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "VAV Reheat"
+   ],
+   "same_doe_prototype_in_both_tools": true
+  },
+  "quick_service_restaurant": {
+   "buildings": 3,
+   "floor_area_m2": 770.3,
+   "urbanopt_kwh": 1100489,
+   "ubem_mcp_kwh": 1350411,
+   "urbanopt_eui_kwh_m2": 1428.6,
+   "ubem_mcp_eui_kwh_m2": 1753.1,
+   "difference_pct": -18.5,
+   "per_building_difference_pct": {
+    "min": -21.9,
+    "max": -13.9,
+    "median": -18.9
+   },
+   "urbanopt_electricity_kwh": 749739,
+   "urbanopt_natural_gas_kwh": 350753,
+   "ubem_mcp_electricity_kwh": 751997,
+   "ubem_mcp_natural_gas_kwh": 598414,
+   "urbanopt_median_run_s": 345,
+   "urbanopt_median_zones": 6.0,
+   "urbanopt_prototypes": [
+    "FullServiceRestaurant"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ],
+   "same_doe_prototype_in_both_tools": false
+  },
+  "secondary_school": {
+   "buildings": 10,
+   "floor_area_m2": 20418.6,
+   "urbanopt_kwh": 5457408,
+   "ubem_mcp_kwh": 4809423,
+   "urbanopt_eui_kwh_m2": 267.3,
+   "ubem_mcp_eui_kwh_m2": 235.5,
+   "difference_pct": 13.5,
+   "per_building_difference_pct": {
+    "min": 8.3,
+    "max": 27.1,
+    "median": 17.1
+   },
+   "urbanopt_electricity_kwh": 5061231,
+   "urbanopt_natural_gas_kwh": 396175,
+   "ubem_mcp_electricity_kwh": 4045666,
+   "ubem_mcp_natural_gas_kwh": 763758,
+   "urbanopt_median_run_s": 873,
+   "urbanopt_median_zones": 30.0,
+   "urbanopt_prototypes": [
+    "SecondarySchool"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ],
+   "same_doe_prototype_in_both_tools": true
+  },
+  "single_family": {
+   "buildings": 10,
+   "floor_area_m2": 2611.6,
+   "urbanopt_kwh": 193203,
+   "ubem_mcp_kwh": 545759,
+   "urbanopt_eui_kwh_m2": 74.0,
+   "ubem_mcp_eui_kwh_m2": 209.0,
+   "difference_pct": -64.6,
+   "per_building_difference_pct": {
+    "min": -75.6,
+    "max": -23.3,
+    "median": -59.5
+   },
+   "urbanopt_electricity_kwh": 133711,
+   "urbanopt_natural_gas_kwh": 59503,
+   "ubem_mcp_electricity_kwh": 252189,
+   "ubem_mcp_natural_gas_kwh": 293570,
+   "urbanopt_median_run_s": 108,
+   "urbanopt_median_zones": 3.0,
+   "urbanopt_prototypes": [
+    "OS-HPXML single-family detached"
+   ],
+   "urbanopt_templates": [
+    "Residential IECC 2006 - Customizable Template Sep 2020"
+   ],
+   "urbanopt_hvac": [
+    "heating: Furnace (natural gas, eff 0.8); cooling: central air conditioner (SEER 15); heat pump: none; water heater: natural gas; mech vent: energy recovery ventilator"
+   ],
+   "same_doe_prototype_in_both_tools": false
+  },
+  "small_hotel": {
+   "buildings": 1,
+   "floor_area_m2": 5689.4,
+   "urbanopt_kwh": 2118053,
+   "ubem_mcp_kwh": 1325634,
+   "urbanopt_eui_kwh_m2": 372.3,
+   "ubem_mcp_eui_kwh_m2": 233.0,
+   "difference_pct": 59.8,
+   "per_building_difference_pct": {
+    "min": 59.8,
+    "max": 59.8,
+    "median": 59.8
+   },
+   "urbanopt_electricity_kwh": 1548719,
+   "urbanopt_natural_gas_kwh": 569333,
+   "ubem_mcp_electricity_kwh": 1077089,
+   "ubem_mcp_natural_gas_kwh": 248546,
+   "urbanopt_median_run_s": 655,
+   "urbanopt_median_zones": 44.0,
+   "urbanopt_prototypes": [
+    "LargeHotel"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PVAV Reheat"
+   ],
+   "same_doe_prototype_in_both_tools": false
+  },
+  "small_office": {
+   "buildings": 1,
+   "floor_area_m2": 1655.7,
+   "urbanopt_kwh": 442708,
+   "ubem_mcp_kwh": 339997,
+   "urbanopt_eui_kwh_m2": 267.4,
+   "ubem_mcp_eui_kwh_m2": 205.3,
+   "difference_pct": 30.2,
+   "per_building_difference_pct": {
+    "min": 30.2,
+    "max": 30.2,
+    "median": 30.2
+   },
+   "urbanopt_electricity_kwh": 431478,
+   "urbanopt_natural_gas_kwh": 11231,
+   "ubem_mcp_electricity_kwh": 308290,
+   "ubem_mcp_natural_gas_kwh": 31708,
+   "urbanopt_median_run_s": 459,
+   "urbanopt_median_zones": 26.0,
+   "urbanopt_prototypes": [
+    "SmallOffice"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ],
+   "same_doe_prototype_in_both_tools": true
+  }
+ },
+ "same_doe_prototype": {
+  "buildings": 14,
+  "floor_area_m2": 41021.6,
+  "urbanopt_kwh": 10142131,
+  "ubem_mcp_kwh": 9430860,
+  "urbanopt_eui_kwh_m2": 247.2,
+  "ubem_mcp_eui_kwh_m2": 229.9,
+  "difference_pct": 7.5,
+  "per_building_difference_pct": {
+   "min": -7.8,
+   "max": 30.2,
+   "median": 13.7
+  },
+  "urbanopt_electricity_kwh": 9249506,
+  "urbanopt_natural_gas_kwh": 892625,
+  "ubem_mcp_electricity_kwh": 8306110,
+  "ubem_mcp_natural_gas_kwh": 1124750,
+  "urbanopt_median_run_s": 684,
+  "urbanopt_median_zones": 26.0,
+  "urbanopt_prototypes": [
+   "FullServiceRestaurant",
+   "MediumOffice",
+   "SecondarySchool",
+   "SmallOffice"
+  ],
+  "urbanopt_templates": [
+   "DOE Ref Pre-1980"
+  ],
+  "urbanopt_hvac": [
+   "PSZ-AC",
+   "VAV Reheat"
+  ]
+ },
+ "non_residential": {
+  "buildings": 18,
+  "floor_area_m2": 47481.3,
+  "urbanopt_kwh": 13360672,
+  "ubem_mcp_kwh": 12106906,
+  "urbanopt_eui_kwh_m2": 281.4,
+  "ubem_mcp_eui_kwh_m2": 255.0,
+  "difference_pct": 10.4,
+  "per_building_difference_pct": {
+   "min": -21.9,
+   "max": 59.8,
+   "median": 10.9
+  },
+  "urbanopt_electricity_kwh": 11547964,
+  "urbanopt_natural_gas_kwh": 1812711,
+  "ubem_mcp_electricity_kwh": 10135195,
+  "ubem_mcp_natural_gas_kwh": 1971710,
+  "urbanopt_median_run_s": 589,
+  "urbanopt_median_zones": 19.5,
+  "urbanopt_prototypes": [
+   "FullServiceRestaurant",
+   "LargeHotel",
+   "MediumOffice",
+   "SecondarySchool",
+   "SmallOffice"
+  ],
+  "urbanopt_templates": [
+   "DOE Ref Pre-1980"
+  ],
+  "urbanopt_hvac": [
+   "PSZ-AC",
+   "PVAV Reheat",
+   "VAV Reheat"
+  ]
+ },
+ "all_finished": {
+  "buildings": 28,
+  "floor_area_m2": 50092.9,
+  "urbanopt_kwh": 13553875,
+  "ubem_mcp_kwh": 12652664,
+  "urbanopt_eui_kwh_m2": 270.6,
+  "ubem_mcp_eui_kwh_m2": 252.6,
+  "difference_pct": 7.1,
+  "per_building_difference_pct": {
+   "min": -75.6,
+   "max": 59.8,
+   "median": -4.3
+  },
+  "urbanopt_electricity_kwh": 11681675,
+  "urbanopt_natural_gas_kwh": 1872214,
+  "ubem_mcp_electricity_kwh": 10387384,
+  "ubem_mcp_natural_gas_kwh": 2265280,
+  "urbanopt_median_run_s": 400,
+  "urbanopt_median_zones": 5.0,
+  "urbanopt_prototypes": [
+   "FullServiceRestaurant",
+   "LargeHotel",
+   "MediumOffice",
+   "OS-HPXML single-family detached",
+   "SecondarySchool",
+   "SmallOffice"
+  ],
+  "urbanopt_templates": [
+   "DOE Ref Pre-1980",
+   "Residential IECC 2006 - Customizable Template Sep 2020"
+  ],
+  "urbanopt_hvac": [
+   "PSZ-AC",
+   "PVAV Reheat",
+   "VAV Reheat",
+   "heating: Furnace (natural gas, eff 0.8); cooling: central air conditioner (SEER 15); heat pump: none; water heater: natural gas; mech vent: energy recovery ventilator"
+  ]
+ },
+ "urbanopt_run_time_s": {
+  "sum": 15511,
+  "median_school": 873
+ },
+ "supplementary": {
+  "quick_service_prototype_forced": {
+   "buildings": 3,
+   "floor_area_m2": 770.3,
+   "urbanopt_kwh": 1460011,
+   "ubem_mcp_kwh": 1350411,
+   "urbanopt_eui_kwh_m2": 1895.4,
+   "ubem_mcp_eui_kwh_m2": 1753.1,
+   "difference_pct": 8.1,
+   "per_building_difference_pct": {
+    "min": 7.2,
+    "max": 9.5,
+    "median": 7.8
+   },
+   "urbanopt_electricity_kwh": 931497,
+   "urbanopt_natural_gas_kwh": 528508,
+   "ubem_mcp_electricity_kwh": 751997,
+   "ubem_mcp_natural_gas_kwh": 598414,
+   "urbanopt_median_run_s": 157,
+   "urbanopt_median_zones": 6.0,
+   "urbanopt_prototypes": [
+    "QuickServiceRestaurant"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ]
+  },
+  "small_hotel_prototype_forced": {
+   "usable": false,
+   "conditioned_area_m2": 1422.34,
+   "input_floor_area_m2": 5689.4,
+   "note": "only part of the building received HVAC in the generated model, so the result is not comparable"
+  },
+  "houses_hpxml_defaults_year_1960": {
+   "buildings": 10,
+   "floor_area_m2": 2611.6,
+   "urbanopt_kwh": 217433,
+   "ubem_mcp_kwh": 545759,
+   "urbanopt_eui_kwh_m2": 83.3,
+   "ubem_mcp_eui_kwh_m2": 209.0,
+   "difference_pct": -60.2,
+   "per_building_difference_pct": {
+    "min": -74.1,
+    "max": -15.6,
+    "median": -53.4
+   },
+   "urbanopt_electricity_kwh": 153647,
+   "urbanopt_natural_gas_kwh": 63786,
+   "ubem_mcp_electricity_kwh": 252189,
+   "ubem_mcp_natural_gas_kwh": 293570,
+   "urbanopt_median_run_s": 84,
+   "urbanopt_median_zones": 3.0,
+   "urbanopt_prototypes": [
+    "OS-HPXML single-family detached"
+   ],
+   "urbanopt_templates": [
+    "(none)"
+   ],
+   "urbanopt_hvac": [
+    "heating: Furnace (natural gas, eff 0.78); cooling: central air conditioner (SEER 13); heat pump: none; water heater: natural gas; mech vent: none"
+   ]
+  },
+  "failed_restaurant_short_edge_removed": {
+   "buildings": 1,
+   "floor_area_m2": 442.8,
+   "urbanopt_kwh": 577011,
+   "ubem_mcp_kwh": 633683,
+   "urbanopt_eui_kwh_m2": 1303.1,
+   "ubem_mcp_eui_kwh_m2": 1431.1,
+   "difference_pct": -8.9,
+   "per_building_difference_pct": {
+    "min": -8.9,
+    "max": -8.9,
+    "median": -8.9
+   },
+   "urbanopt_electricity_kwh": 381775,
+   "urbanopt_natural_gas_kwh": 195236,
+   "ubem_mcp_electricity_kwh": 368206,
+   "ubem_mcp_natural_gas_kwh": 265476,
+   "urbanopt_median_run_s": 187,
+   "urbanopt_median_zones": 5.0,
+   "urbanopt_prototypes": [
+    "FullServiceRestaurant"
+   ],
+   "urbanopt_templates": [
+    "DOE Ref Pre-1980"
+   ],
+   "urbanopt_hvac": [
+    "PSZ-AC"
+   ]
+  }
+ }
+}

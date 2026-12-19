@@ -1,0 +1,107 @@
+building_id,urbanopt_feature_id,ubem_mcp_archetype,ubem_mcp_use,num_floors,footprint_area_m2,gross_floor_area_m2,n_footprint_vertices,urbanopt_building_type,urbanopt_floor_area_ft2,urbanopt_footprint_area_ft2,urbanopt_template,expected_standards_building_type
+way_32968917,way_32968917,secondary_school,university,2,7983.9,15967.9,372,Education,171877.05,85937.98,DOE Ref Pre-1980,SecondarySchool
+way_32968977,way_32968977,secondary_school,university,2,8712.3,17424.6,52,Education,187556.83,93778.42,DOE Ref Pre-1980,SecondarySchool
+way_33076861,way_33076861,secondary_school,university,2,1317.8,2635.7,24,Education,28370.44,14184.68,DOE Ref Pre-1980,SecondarySchool
+way_33076959,way_33076959,secondary_school,university,2,2175.1,4350.2,31,Education,46825.16,23412.58,DOE Ref Pre-1980,SecondarySchool
+way_33141483,way_33141483,secondary_school,university,2,1774.5,3549.1,31,Education,38202.19,19100.56,DOE Ref Pre-1980,SecondarySchool
+way_33196719,way_33196719,secondary_school,university,2,2967.6,5935.3,46,Education,63887.04,31942.98,DOE Ref Pre-1980,SecondarySchool
+way_34124449,way_34124449,secondary_school,theatre,2,1920.5,3841.0,13,Education,41344.18,20672.09,DOE Ref Pre-1980,SecondarySchool
+way_34124495,way_34124495,secondary_school,university,2,3442.8,6885.5,35,Education,74114.91,37057.99,DOE Ref Pre-1980,SecondarySchool
+way_34124532,way_34124532,secondary_school,university,2,2233.4,4466.8,23,Education,48080.24,24040.12,DOE Ref Pre-1980,SecondarySchool
+way_34124635,way_34124635,secondary_school,university,2,1774.9,3549.9,41,Education,38210.81,19104.86,DOE Ref Pre-1980,SecondarySchool
+way_34124814,way_34124814,secondary_school,university,2,2599.5,5199.0,31,Education,55961.57,27980.79,DOE Ref Pre-1980,SecondarySchool
+way_34124848,way_34124848,secondary_school,university,1,705.3,705.3,11,Education,7591.79,7591.79,DOE Ref Pre-1980,SecondarySchool
+way_34124857,way_34124857,secondary_school,university,2,109.7,219.5,26,Education,2362.68,1180.8,DOE Ref Pre-1980,SecondarySchool
+way_34125145,34125145,single_family,,1,649.3,649.3,13,Single-Family Detached,6989.01,6989.01,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228247,34228247,single_family,,1,1219.6,1219.6,17,Single-Family Detached,13127.67,13127.67,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228257,way_34228257,secondary_school,university,2,961.7,1923.4,11,Education,20703.31,10351.65,DOE Ref Pre-1980,SecondarySchool
+way_34228274,34228274,single_family,,1,1960.1,1960.1,43,Single-Family Detached,21098.34,21098.34,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228285,way_34228285,secondary_school,university,2,876.4,1752.8,19,Education,18866.98,9433.49,DOE Ref Pre-1980,SecondarySchool
+way_34228291,way_34228291,secondary_school,university,2,1193.6,2387.3,23,Education,25696.68,12847.8,DOE Ref Pre-1980,SecondarySchool
+way_34228294,way_34228294,secondary_school,university,2,491.0,981.9,15,Education,10569.08,5285.08,DOE Ref Pre-1980,SecondarySchool
+way_34228295,way_34228295,secondary_school,university,2,57.3,114.5,5,Education,1232.47,616.77,DOE Ref Pre-1980,SecondarySchool
+way_34228312,way_34228312,secondary_school,university,2,205.7,411.3,5,Education,4427.2,2214.14,DOE Ref Pre-1980,SecondarySchool
+way_34228382,34228382,single_family,,1,870.9,870.9,19,Single-Family Detached,9374.29,9374.29,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228395,way_34228395,secondary_school,university,2,836.2,1672.3,13,Education,18000.49,9000.78,DOE Ref Pre-1980,SecondarySchool
+way_34228488,34228488,single_family,,1,95.8,95.8,5,Single-Family Detached,1031.18,1031.18,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228489,34228489,single_family,,1,138.3,138.3,26,Single-Family Detached,1488.65,1488.65,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228492,34228492,single_family,,1,79.3,79.3,9,Single-Family Detached,853.58,853.58,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228494,34228494,single_family,,1,173.4,173.4,11,Single-Family Detached,1866.46,1866.46,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228499,way_34228499,secondary_school,university,2,589.9,1179.9,21,Education,12700.34,6349.63,DOE Ref Pre-1980,SecondarySchool
+way_34228500,34228500,single_family,,1,425.5,425.5,11,Single-Family Detached,4580.04,4580.04,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228501,34228501,single_family,,1,187.8,187.8,5,Single-Family Detached,2021.46,2021.46,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228502,34228502,single_family,,1,700.2,700.2,17,Single-Family Detached,7536.89,7536.89,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34228503,way_34228503,secondary_school,university,2,55.4,110.8,7,Education,1192.64,596.32,DOE Ref Pre-1980,SecondarySchool
+way_34228505,way_34228505,secondary_school,university,2,100.3,200.6,9,Education,2159.24,1079.62,DOE Ref Pre-1980,SecondarySchool
+way_34228521,way_34228521,secondary_school,university,2,183.3,366.6,19,Education,3946.05,1973.02,DOE Ref Pre-1980,SecondarySchool
+way_34237645,34237645,single_family,,1,819.5,819.5,19,Single-Family Detached,8821.02,8821.02,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237675,34237675,single_family,,1,110.2,110.2,5,Single-Family Detached,1186.18,1186.18,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237686,34237686,single_family,,1,395.5,395.5,7,Single-Family Detached,4257.13,4257.13,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237725,way_34237725,secondary_school,university,2,561.6,1123.2,13,Education,12090.02,6045.01,DOE Ref Pre-1980,SecondarySchool
+way_34237768,34237768,single_family,,1,391.8,391.8,13,Single-Family Detached,4217.3,4217.3,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237790,34237790,single_family,,1,447.4,447.4,7,Single-Family Detached,4815.77,4815.77,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237795,34237795,single_family,,1,68.4,68.4,5,Single-Family Detached,736.25,736.25,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237835,34237835,single_family,,1,164.2,164.2,5,Single-Family Detached,1767.43,1767.43,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237854,34237854,single_family,house,1,431.7,431.7,16,Single-Family Detached,4646.78,4646.78,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237936,34237936,single_family,,1,944.7,944.7,23,Single-Family Detached,10168.67,10168.67,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34237955,34237955,single_family,,1,955.0,955.0,15,Single-Family Detached,10279.53,10279.53,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_34238429,34238429,single_family,,1,1006.0,1006.0,5,Single-Family Detached,10828.49,10828.49,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_113835570,113835570,single_family,,1,17176.6,17176.6,72,Single-Family Detached,184887.38,184887.38,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_222389182,way_222389182,secondary_school,university,2,778.2,1556.4,11,Education,16752.95,8376.48,DOE Ref Pre-1980,SecondarySchool
+way_237187090,way_237187090,small_hotel,hotel,4,1422.3,5689.4,11,Lodging,61240.19,15309.51,DOE Ref Pre-1980,LargeHotel
+way_237187095,way_237187095,full_service_restaurant,restaurant,1,192.5,192.5,5,Food service,2072.05,2072.05,DOE Ref Pre-1980,FullServiceRestaurant
+way_237187096,237187096,single_family,,1,534.8,534.8,5,Single-Family Detached,5756.54,5756.54,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_244908250,244908250,single_family,pub,1,383.9,383.9,15,Single-Family Detached,4132.27,4132.27,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_244908251,way_244908251,quick_service_restaurant,fast_food,1,330.4,330.4,5,Food service,3556.4,3556.4,DOE Ref Pre-1980,FullServiceRestaurant
+way_244908252,way_244908252,quick_service_restaurant,fast_food,1,255.5,255.5,9,Food service,2750.18,2750.18,DOE Ref Pre-1980,FullServiceRestaurant
+way_244908258,244908258,single_family,convenience,1,223.1,223.1,5,Single-Family Detached,2401.43,2401.43,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725102,399725102,single_family,books,1,146.3,146.3,5,Single-Family Detached,1574.76,1574.76,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725103,399725103,single_family,hairdresser,1,233.9,233.9,5,Single-Family Detached,2517.68,2517.68,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725104,399725104,single_family,,1,218.4,218.4,7,Single-Family Detached,2350.84,2350.84,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725106,399725106,single_family,,1,174.7,174.7,5,Single-Family Detached,1880.46,1880.46,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725107,way_399725107,full_service_restaurant,restaurant,1,167.5,167.5,5,Food service,1802.95,1802.95,DOE Ref Pre-1980,FullServiceRestaurant
+way_399725108,399725108,single_family,,1,148.4,148.4,5,Single-Family Detached,1597.36,1597.36,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725109,way_399725109,quick_service_restaurant,cafe,1,184.4,184.4,6,Food service,1984.87,1984.87,DOE Ref Pre-1980,FullServiceRestaurant
+way_399725110,399725110,single_family,tattoo,1,187.3,187.3,5,Single-Family Detached,2016.08,2016.08,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_399725111,way_399725111,full_service_restaurant,restaurant,1,442.8,442.8,6,Food service,4766.26,4766.26,DOE Ref Pre-1980,FullServiceRestaurant
+way_651079874,651079874,single_family,house,1,169.9,169.9,5,Single-Family Detached,1828.79,1828.79,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_651079875,651079875,single_family,house,1,128.2,128.2,5,Single-Family Detached,1379.93,1379.93,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_651786967,651786967,single_family,house,1,182.0,182.0,15,Single-Family Detached,1959.03,1959.03,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_651786969,651786969,single_family,house,1,278.0,278.0,19,Single-Family Detached,2992.37,2992.37,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_651786970,651786970,single_family,house,1,175.8,175.8,15,Single-Family Detached,1892.3,1892.3,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_651786971,651786971,single_family,house,1,199.5,199.5,15,Single-Family Detached,2147.4,2147.4,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_729136063,729136063,single_family,,1,375.5,375.5,9,Single-Family Detached,4041.85,4041.85,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_729136064,729136064,single_family,,1,218.3,218.3,7,Single-Family Detached,2349.76,2349.76,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872396457,872396457,single_family,house,1,237.0,237.0,9,Single-Family Detached,2551.05,2551.05,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872396651,872396651,single_family,house,1,114.9,114.9,7,Single-Family Detached,1236.77,1236.77,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872396817,872396817,single_family,house,1,157.0,157.0,7,Single-Family Detached,1689.93,1689.93,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872396830,872396830,single_family,terrace,1,262.8,262.8,13,Single-Family Detached,2828.76,2828.76,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397693,872397693,single_family,house,1,227.6,227.6,7,Single-Family Detached,2449.87,2449.87,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397734,872397734,single_family,house,1,291.5,291.5,9,Single-Family Detached,3137.68,3137.68,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397839,872397839,single_family,house,1,233.0,233.0,5,Single-Family Detached,2507.99,2507.99,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397904,872397904,single_family,house,1,205.5,205.5,5,Single-Family Detached,2211.98,2211.98,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397912,872397912,single_family,house,1,211.0,211.0,11,Single-Family Detached,2271.19,2271.19,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397959,872397959,single_family,house,1,121.7,121.7,11,Single-Family Detached,1309.97,1309.97,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872397978,872397978,single_family,house,1,85.4,85.4,5,Single-Family Detached,919.24,919.24,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872402176,872402176,single_family,house,1,168.6,168.6,5,Single-Family Detached,1814.8,1814.8,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872402211,872402211,single_family,house,1,127.2,127.2,5,Single-Family Detached,1369.17,1369.17,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872402212,872402212,single_family,house,1,250.7,250.7,7,Single-Family Detached,2698.51,2698.51,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872406204,872406204,single_family,house,1,116.6,116.6,5,Single-Family Detached,1255.07,1255.07,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872406216,872406216,single_family,house,1,229.9,229.9,15,Single-Family Detached,2474.62,2474.62,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872406246,872406246,single_family,house,1,148.9,148.9,5,Single-Family Detached,1602.75,1602.75,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872406281,872406281,single_family,house,1,127.8,127.8,5,Single-Family Detached,1375.63,1375.63,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_872406347,872406347,single_family,house,1,253.5,253.5,5,Single-Family Detached,2728.65,2728.65,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_877675437,877675437,single_family,house,1,101.9,101.9,10,Single-Family Detached,1096.84,1096.84,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_877699002,877699002,single_family,house,1,38.3,38.3,5,Single-Family Detached,412.26,412.26,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_946224378,way_946224378,secondary_school,university,2,652.0,1304.0,5,Education,14036.14,7018.07,DOE Ref Pre-1980,SecondarySchool
+way_946224379,way_946224379,secondary_school,university,1,198.4,198.4,5,Education,2135.56,2135.56,DOE Ref Pre-1980,SecondarySchool
+way_946224380,way_946224380,secondary_school,university,2,87.4,174.7,5,Education,1880.46,940.77,DOE Ref Pre-1980,SecondarySchool
+way_946224381,way_946224381,secondary_school,university,1,330.0,330.0,13,Education,3552.09,3552.09,DOE Ref Pre-1980,SecondarySchool
+way_946380318,946380318,single_family,,1,2113.9,2113.9,21,Single-Family Detached,22753.83,22753.83,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_1393679681,1393679681,single_family,,1,1667.6,1667.6,5,Single-Family Detached,17949.9,17949.9,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+way_1393679690,1393679690,single_family,,1,358.5,358.5,7,Single-Family Detached,3858.86,3858.86,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+relation_129137,relation_129137,medium_office,office,3,6195.8,18587.3,19,Office,200072.03,66691.04,DOE Ref Pre-1980,MediumOffice
+relation_131540,131540,single_family,social_centre,1,1470.5,1470.5,7,Single-Family Detached,15828.33,15828.33,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+relation_3311334,relation_3311334,small_office,police,1,1655.7,1655.7,28,Office,17821.81,17821.81,DOE Ref Pre-1980,SmallOffice
+relation_6430112,6430112,single_family,,1,1444.4,1444.4,11,Single-Family Detached,15547.39,15547.39,Residential IECC 2006 - Customizable Template Sep 2020,n/a (OpenStudio-HPXML single-family detached)
+relation_20438272,relation_20438272,secondary_school,church,2,1258.2,2516.4,31,Education,27086.3,13543.15,DOE Ref Pre-1980,SecondarySchool

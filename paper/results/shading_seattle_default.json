@@ -1,0 +1,33 @@
+{
+ "stock": "Seattle Lower Queen Anne (lqa_model), model set benchmarked",
+ "buildings_in_stock": 1271,
+ "models": 144,
+ "identical_to_v1.0.0_models": 144,
+ "shading": {
+  "settings": {
+   "enabled": true,
+   "radius_m": 60.0,
+   "max_neighbors": 20,
+   "max_surfaces": 60,
+   "min_edge_m": 2.0
+  },
+  "buildings": 144,
+  "buildings_with_shading": 144,
+  "surfaces_used": 8416,
+  "surfaces_left_out": 6656,
+  "buildings_with_surfaces_left_out": 130,
+  "buildings_with_neighbors_left_out": 14,
+  "buildings_near_stock_edge": 9,
+  "neighbor_heights_estimated_share": 0.993,
+  "not_represented": [
+   "buildings outside the stock",
+   "trees and terrain"
+  ]
+ },
+ "warnings": [
+  "shading: 130 of 144 buildings have more than 60 neighbor walls within 60 m; the nearest 60 are modeled and 6656 farther walls are left out (raise shading.max_surfaces, or set it to null, to include them)",
+  "shading: 14 of 144 buildings have more than 20 buildings within 60 m; only the nearest 20 shade them",
+  "shading: 99% of the neighbor heights used for shading are estimated (from floor counts or archetype defaults), not measured",
+  "shading: 9 of 144 buildings are within 60 m of the edge of the stock; buildings outside the stock cast no shade in the models, so load a wider area if they matter"
+ ]
+}

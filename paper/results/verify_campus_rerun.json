@@ -1,0 +1,91 @@
+{
+ "outputs/release/case_study": {
+  "case_study": {
+   "record": "/workspace/ubem-mcp-server/outputs/release/case_study/stocks/case_study/project_record.json",
+   "rerun_stock_id": "case_study_r1_0",
+   "model_sets": [
+    {
+     "model_set_id": "baseline",
+     "num_models": 106,
+     "identical": 106,
+     "different": 0,
+     "models_identical": true
+    },
+    {
+     "model_set_id": "baseline__electrify",
+     "num_models": 106,
+     "identical": 106,
+     "different": 0,
+     "models_identical": true
+    }
+   ],
+   "note": "The rerun was started by scripts/verify_examples.py --simulate --keep-record; the Docker engine stopped while its second batch (the scenario) was running, and this script finished the rerun: the scenario was simulated again from the start and both model sets were aggregated and compared.",
+   "comparison": {
+    "recorded": "/workspace/ubem-mcp-server/outputs/release/case_study/stocks/case_study/project_record.json",
+    "current": "/workspace/ubem-mcp-server/outputs/release/case_study/stocks/case_study_r1_0/project_record.json",
+    "software_differences": [
+     "UBEM-MCP differs: recorded 1.0.0, now 1.1.0"
+    ],
+    "package_differences": [],
+    "inputs_changed": [],
+    "weather_identical": true,
+    "model_sets": [
+     {
+      "model_set_id": "baseline",
+      "num_models": 106,
+      "models_identical": true,
+      "software_differences": [
+       "UBEM-MCP differs: recorded 1.0.0, now 1.1.0"
+      ],
+      "results": {
+       "results_id": {
+        "recorded": "latest",
+        "current": "latest"
+       },
+       "district_total_kwh": {
+        "recorded": 36488973.0,
+        "current": 36488973.0
+       },
+       "district_numbers_compared": 28,
+       "district_identical": true,
+       "largest_relative_difference": 0.0,
+       "largest_difference_in": null,
+       "per_building_results_identical": true,
+       "hourly_profiles_identical": true
+      }
+     },
+     {
+      "model_set_id": "baseline__electrify",
+      "num_models": 106,
+      "models_identical": true,
+      "software_differences": [
+       "UBEM-MCP differs: recorded 1.0.0, now 1.1.0"
+      ],
+      "results": {
+       "results_id": {
+        "recorded": "latest",
+        "current": "694d6f85aeaa"
+       },
+       "district_total_kwh": {
+        "recorded": 28916027.45,
+        "current": 28916027.45
+       },
+       "district_numbers_compared": 28,
+       "district_identical": true,
+       "largest_relative_difference": 0.0,
+       "largest_difference_in": null,
+       "per_building_results_identical": true,
+       "hourly_profiles_identical": true
+      }
+     }
+    ],
+    "models_reproduced": true,
+    "results_reproduced": true
+   },
+   "comparison_warnings": [],
+   "results_reproduced": true,
+   "rerun_record": "/workspace/ubem-mcp-server/outputs/release/case_study/stocks/case_study_r1_0/project_record.json",
+   "resume_seconds": 937.1
+  }
+ }
+}

@@ -294,7 +294,10 @@ def fig4(before_csv, after_csv, suspect=("g0063",)):
 # Graphical abstract (SoftwareX: at least 1328 px wide, readable at 13 cm)
 # --------------------------------------------------------------------------- #
 
-def graphical_abstract(tool_counts, campus_json, agent_json):
+def graphical_abstract(tool_counts, campus_json, agent_json, sensitivity_json=None):
+    """With `sensitivity_json` (the campus study under other assumptions, added in
+    the paper's revision), the campus box gives the range of the results and
+    not the reference case alone."""
     campus = json.loads(campus_json.read_text(encoding="utf-8"))["comparison"]["district"]
     runs = json.loads(agent_json.read_text(encoding="utf-8"))["by_task"]
     short = [r for r in runs if r["task"] != "S41_campus"]
@@ -332,6 +335,14 @@ def graphical_abstract(tool_counts, campus_json, agent_json):
     pk = campus["peak_kw"]["electricity"]
     result = (f"106-building campus:{nl}site energy −{campus['savings_pct']:.1f}%,{nl}"
               f"electric peak +{pk['change_pct']:.1f}%,{nl}moved to a winter morning")
+    if sensitivity_json is not None and sensitivity_json.exists():
+        cases = json.loads(sensitivity_json.read_text(encoding="utf-8"))["cases"]
+        savings = [c["savings_pct"] for c in cases.values()]
+        up = [c["electric_peak_change_pct"] for c in cases.values() if c["electric_peak_change_pct"] > 0]
+        down = [abs(c["electric_peak_change_pct"]) for c in cases.values() if c["electric_peak_change_pct"] <= 0]
+        result = (f"106-building campus, {len(cases)} sets of{nl}assumptions: site energy{nl}"
+                  f"−{min(savings):.0f}% to −{max(savings):.0f}%; electric peak{nl}"
+                  f"+{max(up):.0f}% (winter morning) in {len(up)},{nl}−{min(down):.0f}% to −{max(down):.0f}% in {len(down)}")
     box(61, 27, 38, 20, "#fdf4ea", result)
     agents = (f"Asked in plain language, an AI{nl}assistant reproduced the study{nl}exactly (third of three runs);{nl}"
               f"{sum(r['passed'] for r in short)} of {sum(r['runs'] for r in short)} shorter tasks passed")
@@ -341,7 +352,8 @@ def graphical_abstract(tool_counts, campus_json, agent_json):
 
 def main():
     counts = json.loads((RESULTS / "tool_counts.json").read_text(encoding="utf-8"))
-    graphical_abstract(counts, RESULTS / "campus_electrification.json", RESULTS / "agent_runs.json")
+    graphical_abstract(counts, RESULTS / "campus_electrification.json", RESULTS / "agent_runs.json",
+                       RESULTS / "campus_sensitivity.json")
     fig1(counts)
     fig2(RESULTS / "archetypes_2B_tucson.json")
     fig3(RESULTS / "campus_buildings_comparison.csv", RESULTS / "campus_district_hourly_baseline.csv",

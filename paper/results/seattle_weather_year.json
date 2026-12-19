@@ -1,0 +1,32 @@
+{
+ "base_temperature_c": 18.3,
+ "year": 2019,
+ "models_weather_file": {
+  "file": "USA_WA_Seattle.994014_TMYx.2011-2025.epw",
+  "days": 365,
+  "hdd_18_3": 2403.0,
+  "cdd_18_3": 37.0,
+  "mean_temperature_c": 11.82
+ },
+ "station_typical_year": {
+  "file": "USA_WA_Seattle-Tacoma.Intl.AP.727930_TMYx.2011-2025.epw",
+  "days": 365,
+  "hdd_18_3": 2431.0,
+  "cdd_18_3": 175.0,
+  "mean_temperature_c": 12.12
+ },
+ "station_observed_year": {
+  "file": "isd_72793024233_2019.csv",
+  "hours_with_observations": 8759,
+  "days": 365,
+  "hdd_18_3": 2455.0,
+  "cdd_18_3": 140.0,
+  "mean_temperature_c": 11.96,
+  "hdd_scaled_to_365_days": 2455.0,
+  "cdd_scaled_to_365_days": 140.0
+ },
+ "observed_year_vs_station_typical_pct": {
+  "hdd": 1.0,
+  "cdd": -20.0
+ }
+}

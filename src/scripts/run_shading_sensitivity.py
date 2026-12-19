@@ -27,6 +27,7 @@ import argparse
 import asyncio
 import csv
 import json
+import shutil
 import statistics
 import sys
 import time
@@ -44,10 +45,12 @@ VARIANTS = {
 COLUMNS = ("total_kwh", "electricity_kwh", "natural_gas_kwh", "cooling_kwh", "heating_kwh", "fans_kwh")
 
 
-async def _wait(bm: BatchManager, batch_id: str):
-    while not bm.get_status(batch_id)["is_complete"]:
+async def _simulate(bm: BatchManager, models, weather_file: str, workers: int, run_dir: Path):
+    """Run the models as one batch and wait for it (the batch needs a running event loop)."""
+    sub = bm.submit_batch(models, weather_file=weather_file, max_workers=workers, output_directory=str(run_dir))
+    while not bm.get_status(sub["batch_id"])["is_complete"]:
         await asyncio.sleep(5)
-    return bm.get_results(batch_id)
+    return bm.get_results(sub["batch_id"])
 
 
 def _table(path: Path):
@@ -145,6 +148,8 @@ def main(argv=None):
             continue
         set_id = f"{args.reference}__shading_{name}"
         print(f"== {name}: {settings}", flush=True)
+        # a model set left by an interrupted run of this variant is made again
+        shutil.rmtree(sm.stock_dir(args.stock_id) / "models" / set_id, ignore_errors=True)
         gen = sm.generate_models(args.stock_id, climate_zone=ref["climate_zone"], weather_file=ref.get("weather_file"),
                                  hvac=ref.get("hvac", "template"), building_ids=ids, model_set_id=set_id,
                                  shading=settings)
@@ -154,10 +159,8 @@ def main(argv=None):
         t0 = time.perf_counter()
         outputs = {b: ref_outputs[b] for b in ids if b not in {m["building_id"] for m in changed}}
         if changed:
-            sub = bm.submit_batch([{"idf_path": m["idf_path"], "label": m["building_id"]} for m in changed],
-                                  weather_file=man["weather_file"], max_workers=args.workers,
-                                  output_directory=str(run_dir))
-            res = asyncio.run(_wait(bm, sub["batch_id"]))
+            res = asyncio.run(_simulate(bm, [{"idf_path": m["idf_path"], "label": m["building_id"]} for m in changed],
+                                        man["weather_file"], args.workers, run_dir))
             print(f"{name}: {res['status']} {res['counts']}", flush=True)
             outputs.update({m["label"]: m for m in res["models"]})
         seconds = time.perf_counter() - t0

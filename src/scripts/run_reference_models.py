@@ -66,16 +66,20 @@ def run_one(job):
     # them too (an output option, which does not change the simulation).
     text = Path(idf).read_text(encoding="latin-1")
     text, n = re.subn(r"(?im)^(\s*Output:SQLite,\s*)Simple\s*;", r"\1SimpleAndTabular;", text)
-    if n != 1:
+    if n != 1 and not re.search(r"(?im)^\s*Output:SQLite,\s*SimpleAndTabular\s*;", text):
         return {"archetype": archetype, "error": f"expected one Output:SQLite object in {idf}"}
     model = run_dir / "in.idf"
-    model.write_text(text, encoding="latin-1")
-    t0 = time.perf_counter()
-    # --annual: the example files are set to run their design days only.
-    subprocess.run(["energyplus", "--annual", "-w", str(epw), "-d", str(run_dir), str(model)],
-                   capture_output=True, text=True, cwd=run_dir)
-    seconds = time.perf_counter() - t0
-    err_path = run_dir / "eplusout.err"
+    err_path, timing = run_dir / "eplusout.err", run_dir / "simulation_seconds.txt"
+    done = (model.exists() and model.read_text(encoding="latin-1") == text and timing.exists() and err_path.exists()
+            and "EnergyPlus Completed Successfully" in err_path.read_text(errors="replace"))
+    if not done:  # a finished run of the same model is not repeated
+        model.write_text(text, encoding="latin-1")
+        t0 = time.perf_counter()
+        # --annual: the example files are set to run their design days only.
+        subprocess.run(["energyplus", "--annual", "-w", str(epw), "-d", str(run_dir), str(model)],
+                       capture_output=True, text=True, cwd=run_dir)
+        timing.write_text(f"{time.perf_counter() - t0:.1f}")
+    seconds = float(timing.read_text())
     err = err_path.read_text(errors="replace") if err_path.exists() else ""
     sql = find_sql(str(run_dir))
     if not sql or "EnergyPlus Completed Successfully" not in err:

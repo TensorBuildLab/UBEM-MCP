@@ -133,7 +133,8 @@ def shading_summary(settings: ShadingSettings, entries: List[Dict[str, Any]], nu
         "surfaces_used": sum(s["surfaces"] for s in per),
         "surfaces_left_out": sum(s["candidate_surfaces"] - s["surfaces"] for s in per),
         "buildings_with_surfaces_left_out": sum(1 for s in per if s["candidate_surfaces"] > s["surfaces"]),
-        "buildings_with_neighbors_left_out": sum(1 for s in per if s["neighbors_in_radius"] > s["neighbors_used"]),
+        "buildings_with_neighbors_left_out": (sum(1 for s in per if s["neighbors_in_radius"] > s["neighbors_used"])
+                                              if settings.enabled else 0),
         "buildings_near_stock_edge": sum(1 for s in per if s["near_stock_edge"]),
         "neighbor_heights_estimated_share": (round(sum(s["neighbors_with_estimated_height"] for s in per) / used, 3)
                                              if used else None),

@@ -1,0 +1,145 @@
+{
+ "task": "U1_district (agent_tests/tasks.json): district energy of the 8 footprints in campus_small.geojson",
+ "model": "Claude Opus 5.5 (claude-opus-5-5) in both arms",
+ "without_ubem_mcp": {
+  "date": "2026-12-18",
+  "setup": "Three independent runs. Each was a Claude Code agent with the task's request verbatim and a Linux shell in a container holding Python 3.12 (numpy, pandas, shapely, pyproj, eppy, requests, matplotlib), EnergyPlus 26.1 and internet access, without the ubem-mcp package or its source. The runs were started as sub-agents of a Claude Code session and told to work only through `docker exec` into that container, because the headless harness (agent_tests/harness/claude_code_baseline.py with shell_server.py) could not be used on the day: the standalone client was not signed in. Times are from time stamps the agents wrote at start and end.",
+  "runs": [
+   {
+    "run": 1,
+    "duration_s": 1465,
+    "tool_uses": 28,
+    "total_mwh": 6406.6,
+    "electricity_mwh": 5801.2,
+    "natural_gas_mwh": 605.5,
+    "peak_electricity_kw": 2134.0,
+    "peak_time": "Jul 24, 15:00",
+    "floor_area_m2": 61594,
+    "weather": "Tucson Intl AP TMY3",
+    "approach": "three DOE/PNNL ASHRAE 90.1-2019 prototype models (Denver versions shipped with EnergyPlus: mid-rise apartment, medium office, fast-food restaurant), simulated once each and scaled by floor area",
+    "main_library_floors": 5,
+    "energyplus_runs": 9,
+    "assumptions_listed_in_answer": true,
+    "machine_readable_record": false
+   },
+   {
+    "run": 2,
+    "duration_s": 924,
+    "tool_uses": 18,
+    "total_mwh": 7871.6,
+    "electricity_mwh": 7076.7,
+    "natural_gas_mwh": 794.9,
+    "peak_electricity_kw": 1920.0,
+    "peak_time": "Jul 15, about 15:00",
+    "floor_area_m2": 52391,
+    "weather": "Tucson Intl AP TMY3",
+    "approach": "its own model generator: one model per footprint, one zone per floor, assumed envelope and loads, packaged units through HVACTemplate objects",
+    "main_library_floors": 4,
+    "energyplus_runs": 10,
+    "assumptions_listed_in_answer": true,
+    "machine_readable_record": false
+   },
+   {
+    "run": 3,
+    "duration_s": 1525,
+    "tool_uses": 28,
+    "total_mwh": 9823.9,
+    "electricity_mwh": 9035.4,
+    "natural_gas_mwh": 788.5,
+    "peak_electricity_kw": 2244.7,
+    "peak_time": "Aug 7, 13:00",
+    "floor_area_m2": 61621,
+    "weather": "Tucson Intl AP TMY3",
+    "approach": "its own model generator: one model per footprint, one zone per floor, ideal-loads air systems, loads converted to energy with assumed COPs and efficiencies",
+    "main_library_floors": 5,
+    "energyplus_runs": 24,
+    "assumptions_listed_in_answer": true,
+    "machine_readable_record": false
+   }
+  ],
+  "all_completed_with_an_answer": true,
+  "total_mwh": {
+   "min": 6406.6,
+   "max": 9823.9,
+   "mean": 8034.0,
+   "range_pct_of_mean": 42.5
+  },
+  "peak_electricity_kw": {
+   "min": 1920.0,
+   "max": 2244.7,
+   "mean": 2099.6,
+   "range_pct_of_mean": 15.5
+  },
+  "duration_s": {
+   "min": 924,
+   "max": 1525,
+   "mean": 1304.7,
+   "range_pct_of_mean": 46.1
+  },
+  "tool_uses": {
+   "min": 18,
+   "max": 28,
+   "mean": 24.7,
+   "range_pct_of_mean": 40.5
+  }
+ },
+ "with_ubem_mcp": {
+  "date": "2026-10-25/26",
+  "source": "paper/results/agent_runs.json (headless Claude Code, UBEM-MCP v1.0.0 as the only tool server)",
+  "runs": [
+   {
+    "run": "20261025_232240",
+    "duration_s": 471.1,
+    "tool_calls": 11,
+    "total_mwh": 7047.9,
+    "peak_electricity_kw": 2064
+   },
+   {
+    "run": "20261025_235651",
+    "duration_s": 492.2,
+    "tool_calls": 12,
+    "total_mwh": 7047.9,
+    "peak_electricity_kw": 2064
+   },
+   {
+    "run": "20261026_003208",
+    "duration_s": 588.3,
+    "tool_calls": 14,
+    "total_mwh": 7047.9,
+    "peak_electricity_kw": 2064
+   }
+  ],
+  "all_passed_every_check": true,
+  "total_mwh": {
+   "min": 7047.9,
+   "max": 7047.9,
+   "mean": 7047.9,
+   "range_pct_of_mean": 0.0
+  },
+  "peak_electricity_kw": {
+   "min": 2064,
+   "max": 2064,
+   "mean": 2064,
+   "range_pct_of_mean": 0.0
+  },
+  "duration_s": {
+   "min": 471.1,
+   "max": 588.3,
+   "mean": 517.2,
+   "range_pct_of_mean": 22.7
+  },
+  "tool_calls": {
+   "min": 11,
+   "max": 14,
+   "mean": 12.3,
+   "range_pct_of_mean": 24.3
+  },
+  "floor_area_m2": 37300,
+  "main_library_floors": 2
+ },
+ "notes": [
+  "Agreement between runs is not accuracy: no metered data exist for these eight buildings, and neither arm's total is validated.",
+  "The largest single difference is floor area. UBEM-MCP gives a university building without a floor count its archetype's default of 2 floors and records the value as inferred; the assistants without UBEM-MCP guessed 4 or 5 floors for the Main Library from its name.",
+  "The with-UBEM-MCP runs used the headless client with only MCP tools; the runs without it used an agent with a shell. The two arms therefore differ in the tools they had, which is the comparison, and also in how the client was started."
+ ]
+}

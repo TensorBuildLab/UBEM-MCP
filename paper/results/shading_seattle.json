@@ -1,0 +1,219 @@
+{
+ "workspace": "outputs/examples/measured/outputs",
+ "stock_id": "lqa_model",
+ "reference_model_set": "benchmarked",
+ "reference_shading": "default settings (model set made before they were recorded)",
+ "buildings_in_reference": 144,
+ "buildings_compared": 12,
+ "selection": "12 buildings evenly spaced by floor area among those whose shading the default limits cut short",
+ "reference_electric_peak": null,
+ "variants": {
+  "none": {
+   "settings": {
+    "enabled": false,
+    "radius_m": 60.0,
+    "max_neighbors": 20,
+    "max_surfaces": 60,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 0,
+    "surfaces_used": 0,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 12,
+   "models_simulated_s": 365.4,
+   "buildings_with_results": 12,
+   "total_kwh": {
+    "reference": 13879110.1,
+    "variant": 13855686.0,
+    "change_pct": -0.169
+   },
+   "electricity_kwh": {
+    "reference": 7352277.7,
+    "variant": 7417911.5,
+    "change_pct": 0.893
+   },
+   "natural_gas_kwh": {
+    "reference": 6526832.4,
+    "variant": 6437774.4,
+    "change_pct": -1.364
+   },
+   "cooling_kwh": {
+    "reference": 569828.0,
+    "variant": 601770.5,
+    "change_pct": 5.606
+   },
+   "heating_kwh": {
+    "reference": 2960233.2,
+    "variant": 2872696.0,
+    "change_pct": -2.957
+   },
+   "fans_kwh": {
+    "reference": 600464.4,
+    "variant": 626628.3,
+    "change_pct": 4.357
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 12,
+     "median": -0.79,
+     "min": -2.82,
+     "max": 1.65
+    },
+    "cooling_kwh": {
+     "n": 12,
+     "median": 12.46,
+     "min": 2.83,
+     "max": 25.19
+    },
+    "heating_kwh": {
+     "n": 12,
+     "median": -2.59,
+     "min": -6.77,
+     "max": 5.87
+    }
+   }
+  },
+  "uncapped": {
+   "settings": {
+    "enabled": true,
+    "radius_m": 60.0,
+    "max_neighbors": null,
+    "max_surfaces": null,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 12,
+    "surfaces_used": 1364,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 12,
+   "models_simulated_s": 330.4,
+   "buildings_with_results": 12,
+   "total_kwh": {
+    "reference": 13879110.1,
+    "variant": 13882640.4,
+    "change_pct": 0.025
+   },
+   "electricity_kwh": {
+    "reference": 7352277.7,
+    "variant": 7352348.7,
+    "change_pct": 0.001
+   },
+   "natural_gas_kwh": {
+    "reference": 6526832.4,
+    "variant": 6530291.6,
+    "change_pct": 0.053
+   },
+   "cooling_kwh": {
+    "reference": 569828.0,
+    "variant": 569410.6,
+    "change_pct": -0.073
+   },
+   "heating_kwh": {
+    "reference": 2960233.2,
+    "variant": 2964338.4,
+    "change_pct": 0.139
+   },
+   "fans_kwh": {
+    "reference": 600464.4,
+    "variant": 600307.2,
+    "change_pct": -0.026
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 12,
+     "median": 0.01,
+     "min": 0.0,
+     "max": 0.31
+    },
+    "cooling_kwh": {
+     "n": 12,
+     "median": -0.08,
+     "min": -3.77,
+     "max": 0.0
+    },
+    "heating_kwh": {
+     "n": 12,
+     "median": 0.04,
+     "min": 0.0,
+     "max": 0.67
+    }
+   }
+  },
+  "wide": {
+   "settings": {
+    "enabled": true,
+    "radius_m": 150.0,
+    "max_neighbors": null,
+    "max_surfaces": null,
+    "min_edge_m": 2.0
+   },
+   "shading": {
+    "buildings_with_shading": 12,
+    "surfaces_used": 5806,
+    "surfaces_left_out": 0,
+    "buildings_with_surfaces_left_out": 0,
+    "buildings_with_neighbors_left_out": 0
+   },
+   "models_changed": 12,
+   "models_simulated_s": 560.6,
+   "buildings_with_results": 12,
+   "total_kwh": {
+    "reference": 13879110.1,
+    "variant": 13884962.1,
+    "change_pct": 0.042
+   },
+   "electricity_kwh": {
+    "reference": 7352277.7,
+    "variant": 7352242.9,
+    "change_pct": -0.0
+   },
+   "natural_gas_kwh": {
+    "reference": 6526832.4,
+    "variant": 6532719.1,
+    "change_pct": 0.09
+   },
+   "cooling_kwh": {
+    "reference": 569828.0,
+    "variant": 569463.9,
+    "change_pct": -0.064
+   },
+   "heating_kwh": {
+    "reference": 2960233.2,
+    "variant": 2966959.4,
+    "change_pct": 0.227
+   },
+   "fans_kwh": {
+    "reference": 600464.4,
+    "variant": 599768.3,
+    "change_pct": -0.116
+   },
+   "per_changed_building_change_pct": {
+    "total_kwh": {
+     "n": 12,
+     "median": 0.06,
+     "min": -0.02,
+     "max": 0.4
+    },
+    "cooling_kwh": {
+     "n": 12,
+     "median": -0.65,
+     "min": -4.24,
+     "max": 0.18
+    },
+    "heating_kwh": {
+     "n": 12,
+     "median": 0.16,
+     "min": -0.07,
+     "max": 1.09
+    }
+   }
+  }
+ }
+}

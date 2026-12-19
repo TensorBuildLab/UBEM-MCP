@@ -1,0 +1,502 @@
+{
+ "summary": {
+  "energyplus": "EnergyPlus, Version 26.1.0-6f2e40d102",
+  "climate_zone": "5A",
+  "vintage": "post2004",
+  "weather": "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
+  "published": "Commercial Reference Buildings v1.3_5.0 summary workbooks (as in the archetype library)",
+  "site_eui": "MJ/m2 of total building area, excluding refrigeration",
+  "reference_models_rerun_vs_published": {
+   "n": 16,
+   "median_abs_pct": 1.2,
+   "mean_abs_pct": 4.6,
+   "mean_pct": -3.9,
+   "within_10_pct": 12,
+   "within_20_pct": 15
+  },
+  "archetype_vs_published": {
+   "n": 16,
+   "median_abs_pct": 14.2,
+   "mean_abs_pct": 20.1,
+   "mean_pct": -2.9,
+   "within_10_pct": 5,
+   "within_20_pct": 11
+  },
+  "archetype_vs_reference_models_rerun": {
+   "n": 16,
+   "median_abs_pct": 11.4,
+   "mean_abs_pct": 18.6,
+   "mean_pct": 0.7,
+   "within_10_pct": 7,
+   "within_20_pct": 11
+  }
+ },
+ "cases": [
+  {
+   "archetype": "full_service_restaurant",
+   "example_file": "RefBldgFullServiceRestaurantNew2004_Chicago.idf",
+   "total_area_m2": 511.1,
+   "conditioned_area_m2": 511.1,
+   "simulation_s": 27.3,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 116.27,
+     "interior_lighting": 464.11,
+     "exterior_lighting": 130.06,
+     "interior_equipment": 1171.97,
+     "fans": 207.4,
+     "refrigeration": 117.79
+    },
+    "natural_gas": {
+     "heating": 1736.97,
+     "interior_equipment": 1566.9,
+     "water_systems": 524.11
+    }
+   },
+   "rerun_eui_no_refrigeration": 5917.8,
+   "published_eui_no_refrigeration": 5944.5,
+   "published_floor_area_m2": 511.15,
+   "engine_diff_pct": -0.4,
+   "archetype_eui_no_refrigeration": 5656.6,
+   "archetype_vs_published_pct": -4.8,
+   "archetype_vs_rerun_pct": -4.4
+  },
+  {
+   "archetype": "hospital",
+   "example_file": "RefBldgHospitalNew2004_Chicago.idf",
+   "total_area_m2": 22422.2,
+   "conditioned_area_m2": 22422.2,
+   "simulation_s": 180.0,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 181.08,
+     "interior_lighting": 185.74,
+     "exterior_lighting": 10.79,
+     "interior_equipment": 291.76,
+     "exterior_equipment": 111.47,
+     "fans": 140.04,
+     "pumps": 62.15,
+     "heat_rejection": 33.27,
+     "humidification": 40.47,
+     "refrigeration": 8.12
+    },
+    "natural_gas": {
+     "heating": 587.82,
+     "interior_equipment": 60.58,
+     "water_systems": 33.97
+    }
+   },
+   "rerun_eui_no_refrigeration": 1739.1,
+   "published_eui_no_refrigeration": 2228.0,
+   "published_floor_area_m2": 22422.176848000003,
+   "engine_diff_pct": -21.9,
+   "archetype_eui_no_refrigeration": 1083.1,
+   "archetype_vs_published_pct": -51.4,
+   "archetype_vs_rerun_pct": -37.7
+  },
+  {
+   "archetype": "large_hotel",
+   "example_file": "RefBldgLargeHotelNew2004_Chicago.idf",
+   "total_area_m2": 11345.3,
+   "conditioned_area_m2": 11345.3,
+   "simulation_s": 163.4,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 0.1,
+     "cooling": 78.41,
+     "interior_lighting": 128.1,
+     "exterior_lighting": 23.2,
+     "interior_equipment": 172.07,
+     "exterior_equipment": 83.52,
+     "fans": 98.7,
+     "pumps": 8.36,
+     "refrigeration": 6.27
+    },
+    "natural_gas": {
+     "heating": 280.52,
+     "interior_equipment": 109.18,
+     "water_systems": 635.67
+    }
+   },
+   "rerun_eui_no_refrigeration": 1617.8,
+   "published_eui_no_refrigeration": 1885.7,
+   "published_floor_area_m2": 11344.93,
+   "engine_diff_pct": -14.2,
+   "archetype_eui_no_refrigeration": 1630.1,
+   "archetype_vs_published_pct": -13.6,
+   "archetype_vs_rerun_pct": 0.8
+  },
+  {
+   "archetype": "large_office",
+   "example_file": "RefBldgLargeOfficeNew2004_Chicago.idf",
+   "total_area_m2": 46320.4,
+   "conditioned_area_m2": 46320.4,
+   "simulation_s": 110.2,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 39.72,
+     "interior_lighting": 121.68,
+     "exterior_lighting": 17.39,
+     "interior_equipment": 181.0,
+     "exterior_equipment": 40.91,
+     "fans": 13.3,
+     "pumps": 19.39,
+     "heat_rejection": 10.54
+    },
+    "natural_gas": {
+     "heating": 114.5,
+     "water_systems": 5.32
+    }
+   },
+   "rerun_eui_no_refrigeration": 563.8,
+   "published_eui_no_refrigeration": 575.3,
+   "published_floor_area_m2": 46320.0,
+   "engine_diff_pct": -2.0,
+   "archetype_eui_no_refrigeration": 526.7,
+   "archetype_vs_published_pct": -8.4,
+   "archetype_vs_rerun_pct": -6.6
+  },
+  {
+   "archetype": "medium_office",
+   "example_file": "RefBldgMediumOfficeNew2004_Chicago.idf",
+   "total_area_m2": 4982.2,
+   "conditioned_area_m2": 4982.2,
+   "simulation_s": 94.5,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 102.66,
+     "cooling": 55.31,
+     "interior_lighting": 121.68,
+     "exterior_lighting": 46.68,
+     "interior_equipment": 214.07,
+     "fans": 14.45,
+     "pumps": 0.05
+    },
+    "natural_gas": {
+     "heating": 36.37,
+     "water_systems": 7.25
+    }
+   },
+   "rerun_eui_no_refrigeration": 598.5,
+   "published_eui_no_refrigeration": 589.3,
+   "published_floor_area_m2": 4982.2,
+   "engine_diff_pct": 1.6,
+   "archetype_eui_no_refrigeration": 543.4,
+   "archetype_vs_published_pct": -7.8,
+   "archetype_vs_rerun_pct": -9.2
+  },
+  {
+   "archetype": "midrise_apartment",
+   "example_file": "RefBldgMidriseApartmentNew2004_Chicago.idf",
+   "total_area_m2": 3134.6,
+   "conditioned_area_m2": 3134.6,
+   "simulation_s": 169.7,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 0.02,
+     "cooling": 31.05,
+     "interior_lighting": 55.35,
+     "exterior_lighting": 26.85,
+     "interior_equipment": 142.99,
+     "fans": 12.97
+    },
+    "natural_gas": {
+     "heating": 167.47,
+     "water_systems": 97.62
+    }
+   },
+   "rerun_eui_no_refrigeration": 534.3,
+   "published_eui_no_refrigeration": 529.9,
+   "published_floor_area_m2": 3135.0,
+   "engine_diff_pct": 0.8,
+   "archetype_eui_no_refrigeration": 511.8,
+   "archetype_vs_published_pct": -3.4,
+   "archetype_vs_rerun_pct": -4.2
+  },
+  {
+   "archetype": "outpatient",
+   "example_file": "RefBldgOutPatientNew2004_Chicago.idf",
+   "total_area_m2": 3804.0,
+   "conditioned_area_m2": 3088.6,
+   "simulation_s": 546.0,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 59.06,
+     "cooling": 231.75,
+     "interior_lighting": 148.01,
+     "exterior_lighting": 58.21,
+     "interior_equipment": 473.46,
+     "fans": 211.29,
+     "pumps": 8.07,
+     "humidification": 67.3
+    },
+    "natural_gas": {
+     "heating": 706.61,
+     "interior_equipment": 49.55,
+     "water_systems": 12.31
+    }
+   },
+   "rerun_eui_no_refrigeration": 2025.6,
+   "published_eui_no_refrigeration": 2143.9,
+   "published_floor_area_m2": 3804.01,
+   "engine_diff_pct": -5.5,
+   "archetype_eui_no_refrigeration": 1031.0,
+   "archetype_vs_published_pct": -51.9,
+   "archetype_vs_rerun_pct": -49.1
+  },
+  {
+   "archetype": "primary_school",
+   "example_file": "RefBldgPrimarySchoolNew2004_Chicago.idf",
+   "total_area_m2": 6871.0,
+   "conditioned_area_m2": 6871.0,
+   "simulation_s": 127.0,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 44.18,
+     "interior_lighting": 179.46,
+     "exterior_lighting": 19.61,
+     "interior_equipment": 179.05,
+     "fans": 19.93,
+     "pumps": 0.47,
+     "refrigeration": 9.95
+    },
+    "natural_gas": {
+     "heating": 251.91,
+     "interior_equipment": 34.11,
+     "water_systems": 26.87
+    }
+   },
+   "rerun_eui_no_refrigeration": 755.6,
+   "published_eui_no_refrigeration": 741.5,
+   "published_floor_area_m2": 6871.0,
+   "engine_diff_pct": 1.9,
+   "archetype_eui_no_refrigeration": 1029.6,
+   "archetype_vs_published_pct": 38.9,
+   "archetype_vs_rerun_pct": 36.3
+  },
+  {
+   "archetype": "quick_service_restaurant",
+   "example_file": "RefBldgQuickServiceRestaurantNew2004_Chicago.idf",
+   "total_area_m2": 232.3,
+   "conditioned_area_m2": 232.3,
+   "simulation_s": 26.9,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 103.51,
+     "interior_lighting": 412.84,
+     "exterior_lighting": 170.87,
+     "interior_equipment": 1696.65,
+     "fans": 317.12,
+     "refrigeration": 257.81
+    },
+    "natural_gas": {
+     "heating": 1716.41,
+     "interior_equipment": 2427.09,
+     "water_systems": 373.12
+    }
+   },
+   "rerun_eui_no_refrigeration": 7217.6,
+   "published_eui_no_refrigeration": 7235.3,
+   "published_floor_area_m2": 232.2,
+   "engine_diff_pct": -0.2,
+   "archetype_eui_no_refrigeration": 6356.1,
+   "archetype_vs_published_pct": -12.2,
+   "archetype_vs_rerun_pct": -11.9
+  },
+  {
+   "archetype": "secondary_school",
+   "example_file": "RefBldgSecondarySchoolNew2004_Chicago.idf",
+   "total_area_m2": 19592.0,
+   "conditioned_area_m2": 19592.0,
+   "simulation_s": 282.1,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 63.32,
+     "interior_lighting": 172.63,
+     "exterior_lighting": 14.37,
+     "interior_equipment": 116.26,
+     "fans": 57.76,
+     "pumps": 2.55,
+     "refrigeration": 7.02
+    },
+    "natural_gas": {
+     "heating": 419.51,
+     "interior_equipment": 18.04,
+     "water_systems": 23.99
+    }
+   },
+   "rerun_eui_no_refrigeration": 888.4,
+   "published_eui_no_refrigeration": 999.9,
+   "published_floor_area_m2": 19592.0,
+   "engine_diff_pct": -11.2,
+   "archetype_eui_no_refrigeration": 850.7,
+   "archetype_vs_published_pct": -14.9,
+   "archetype_vs_rerun_pct": -4.2
+  },
+  {
+   "archetype": "small_hotel",
+   "example_file": "RefBldgSmallHotelNew2004_Chicago.idf",
+   "total_area_m2": 4013.6,
+   "conditioned_area_m2": 3953.4,
+   "simulation_s": 390.0,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 15.19,
+     "cooling": 75.23,
+     "interior_lighting": 156.55,
+     "exterior_lighting": 29.47,
+     "interior_equipment": 202.37,
+     "fans": 48.62,
+     "pumps": 0.11
+    },
+    "natural_gas": {
+     "heating": 116.84,
+     "interior_equipment": 47.21,
+     "water_systems": 104.78
+    }
+   },
+   "rerun_eui_no_refrigeration": 796.4,
+   "published_eui_no_refrigeration": 793.5,
+   "published_floor_area_m2": 4013.63,
+   "engine_diff_pct": 0.4,
+   "archetype_eui_no_refrigeration": 835.9,
+   "archetype_vs_published_pct": 5.3,
+   "archetype_vs_rerun_pct": 5.0
+  },
+  {
+   "archetype": "small_office",
+   "example_file": "RefBldgSmallOfficeNew2004_Chicago.idf",
+   "total_area_m2": 511.2,
+   "conditioned_area_m2": 511.2,
+   "simulation_s": 45.9,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 32.49,
+     "interior_lighting": 110.9,
+     "exterior_lighting": 70.78,
+     "interior_equipment": 171.63,
+     "fans": 76.88
+    },
+    "natural_gas": {
+     "heating": 135.24,
+     "water_systems": 22.58
+    }
+   },
+   "rerun_eui_no_refrigeration": 620.5,
+   "published_eui_no_refrigeration": 616.4,
+   "published_floor_area_m2": 511.0,
+   "engine_diff_pct": 0.7,
+   "archetype_eui_no_refrigeration": 787.5,
+   "archetype_vs_published_pct": 27.8,
+   "archetype_vs_rerun_pct": 26.9
+  },
+  {
+   "archetype": "standalone_retail",
+   "example_file": "RefBldgStand-aloneRetailNew2004_Chicago.idf",
+   "total_area_m2": 2294.0,
+   "conditioned_area_m2": 2294.0,
+   "simulation_s": 34.0,
+   "rerun_end_uses": {
+    "electricity": {
+     "heating": 3.07,
+     "cooling": 35.11,
+     "interior_lighting": 218.36,
+     "exterior_lighting": 56.61,
+     "interior_equipment": 86.73,
+     "fans": 102.81
+    },
+    "natural_gas": {
+     "heating": 444.32
+    }
+   },
+   "rerun_eui_no_refrigeration": 947.0,
+   "published_eui_no_refrigeration": 948.5,
+   "published_floor_area_m2": 2294.0,
+   "engine_diff_pct": -0.2,
+   "archetype_eui_no_refrigeration": 1048.9,
+   "archetype_vs_published_pct": 10.6,
+   "archetype_vs_rerun_pct": 10.8
+  },
+  {
+   "archetype": "strip_mall",
+   "example_file": "RefBldgStripMallNew2004_Chicago.idf",
+   "total_area_m2": 2090.3,
+   "conditioned_area_m2": 2090.3,
+   "simulation_s": 74.8,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 36.04,
+     "interior_lighting": 228.87,
+     "exterior_lighting": 86.32,
+     "interior_equipment": 71.49,
+     "fans": 74.84
+    },
+    "natural_gas": {
+     "heating": 504.65
+    }
+   },
+   "rerun_eui_no_refrigeration": 1002.2,
+   "published_eui_no_refrigeration": 1005.3,
+   "published_floor_area_m2": 2090.0,
+   "engine_diff_pct": -0.3,
+   "archetype_eui_no_refrigeration": 1177.9,
+   "archetype_vs_published_pct": 17.2,
+   "archetype_vs_rerun_pct": 17.5
+  },
+  {
+   "archetype": "supermarket",
+   "example_file": "RefBldgSuperMarketNew2004_Chicago.idf",
+   "total_area_m2": 4180.8,
+   "conditioned_area_m2": 4180.8,
+   "simulation_s": 29.1,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 16.82,
+     "interior_lighting": 223.35,
+     "exterior_lighting": 50.98,
+     "interior_equipment": 187.93,
+     "fans": 151.21,
+     "refrigeration": 798.12
+    },
+    "natural_gas": {
+     "heating": 758.18,
+     "interior_equipment": 47.63,
+     "water_systems": 6.02
+    }
+   },
+   "rerun_eui_no_refrigeration": 1442.1,
+   "published_eui_no_refrigeration": 1452.2,
+   "published_floor_area_m2": 4181.0,
+   "engine_diff_pct": -0.7,
+   "archetype_eui_no_refrigeration": 1220.8,
+   "archetype_vs_published_pct": -15.9,
+   "archetype_vs_rerun_pct": -15.3
+  },
+  {
+   "archetype": "warehouse",
+   "example_file": "RefBldgWarehouseNew2004_Chicago.idf",
+   "total_area_m2": 4835.1,
+   "conditioned_area_m2": 4835.1,
+   "simulation_s": 22.4,
+   "rerun_end_uses": {
+    "electricity": {
+     "cooling": 1.97,
+     "interior_lighting": 112.73,
+     "exterior_lighting": 28.99,
+     "interior_equipment": 21.6,
+     "fans": 25.2
+    },
+    "natural_gas": {
+     "heating": 184.98
+    }
+   },
+   "rerun_eui_no_refrigeration": 375.5,
+   "published_eui_no_refrigeration": 426.7,
+   "published_floor_area_m2": 4835.13,
+   "engine_diff_pct": -12.0,
+   "archetype_eui_no_refrigeration": 589.1,
+   "archetype_vs_published_pct": 38.1,
+   "archetype_vs_rerun_pct": 56.9
+  }
+ ]
+}
